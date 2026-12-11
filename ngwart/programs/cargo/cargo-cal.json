@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "taught_at": "2026-08-03T17:32:31",
+  "taught_at": "2026-11-04T09:41:54",
   "meta": {
     "capture_program": "tools\\calibration\\cargo\\cargo_cal_button_34.yaml",
     "target_program": "programs/cargo/cargo.yaml",
@@ -24,20 +24,20 @@
       "key": "led.u2.g.cont",
       "file": "programs/cargo/cargo-values.json",
       "was": {
-        "cx": 899,
-        "cy": 445
+        "cx": 911,
+        "cy": 430
       },
       "now": {
-        "cx": 892,
+        "cx": 911,
         "cy": 431
       },
       "delta": [
-        -7,
-        -14
+        0,
+        1
       ],
       "tol": 5.0,
-      "within_tolerance": false,
-      "area": 38.5,
+      "within_tolerance": true,
+      "area": 39.0,
       "note": "",
       "refs": [
         {
@@ -48,8 +48,8 @@
           "group": 0,
           "test_id": "INTENSITY_G",
           "uut": 2,
-          "was_cell": "899,445,5,5,1,5",
-          "now_cell": "892,431,5,5,1,5"
+          "was_cell": "911,430,5,5,1,5",
+          "now_cell": "911,431,5,5,1,5"
         }
       ],
       "uses": [
@@ -70,20 +70,20 @@
       "key": "led.u3.g.cont",
       "file": "programs/cargo/cargo-values.json",
       "was": {
-        "cx": 524,
-        "cy": 447
+        "cx": 542,
+        "cy": 439
       },
       "now": {
-        "cx": 523,
-        "cy": 441
+        "cx": 542,
+        "cy": 439
       },
       "delta": [
-        -1,
-        -6
+        0,
+        0
       ],
       "tol": 5.0,
-      "within_tolerance": false,
-      "area": 25.0,
+      "within_tolerance": true,
+      "area": 39.5,
       "note": "",
       "refs": [
         {
@@ -94,8 +94,8 @@
           "group": 0,
           "test_id": "INTENSITY_G",
           "uut": 3,
-          "was_cell": "524,447,5,5,1,5",
-          "now_cell": "523,441,5,5,1,5"
+          "was_cell": "542,439,5,5,1,5",
+          "now_cell": "542,439,5,5,1,5"
         }
       ],
       "uses": [
