@@ -8,6 +8,12 @@ meta:
   # Which sites this capture can teach: all of them. smoked has no button
   # indicator, so A-I is every coordinate the test uses.
   sites: 'led.*.[a-i].*'
+  # Smallest blob that can be clicked, in contour area. Lowered from the shared
+  # 50 because some of smoked's indicators threshold smaller than that. Safe only
+  # because the test follows: every led.*.*.cont in smoked-values.json carries
+  # the same 15 as its noise floor (6th field) and its pass limit (4th field).
+  # Lower this alone and you can teach a blob the test will never find.
+  min_area: 15
   title: LEDs A-I
   notes: >
     Calibrates all 18 indicators -- nine on each board.
@@ -32,7 +38,7 @@ vars:
 config:
   - ['TestData', 'initAlive', '2', '', '', '', '', '', '', 'gray']
   - ['TestData', 'updateLabels', '', '', '', '', '', '', '', 'gray']
-  - ['Serial', 'FINDPORT', '115200,1', '066CFF3833554B3043165348 LOCATION=1-1:x.2', 'CONTROL', '', '', '', '', 'gray']
+  - ['Serial', 'FINDPORT', '115200,1', '066FFF3833554B3043165023 LOCATION=1-1:x.2', 'CONTROL', '', '', '', '', 'gray']
   - ['Serial', 'FINDPORT', '9600,1', 'DAE006GCA', 'D1', '', '', '', '', 'gray']
   - ['Serial', 'FINDPORT', '9600,1', 'DAE00646A', 'D2', '', '', '', '', 'gray']
   - ['Serial', 'OPEN', 'CONTROL', '', '', '', '', '', '', 'gray']
@@ -40,8 +46,8 @@ config:
   - ['Serial', 'OPEN', 'D2', '', '', '', '', '', '', 'gray']
   - ['VISA', 'OPENALL', '10000', '1', '', '', '', '', '', 'gray']
   - ['Camera', 'OPENALL', '', '', '', '', '', '', '', 'gray']
-  - ['Camera', 'SETPROPS', 'UB101256', '4,1296,972', '0,0', '0,120', '0,100,0,0', '', '', 'gray']
-  - ['Camera', 'CALIBRATEWB', 'UB101256', '50000', '', '', '', '', '', 'gray']
+  - ['Camera', 'SETPROPS', 'UB101652', '4,1296,972', '0,0', '0,120', '0,100,0,0', '', '', 'gray']
+  - ['Camera', 'CALIBRATEWB', 'UB101652', '50000', '', '', '', '', '', 'gray']
 
 exec:
   - [Flow, LABEL, START, 'LEDS A-I', '', '#4C9AFF', '', '', '', yellow]
@@ -73,9 +79,9 @@ exec:
 
   # --- the picture ------------------------------------------------------
   - [Flow, LABEL, CAPTURE_FRAME, 'CAPTURING', '', '#4C9AFF', '', '', '', yellow]
-  - [Camera, SETEXPOSURE, UB101256, '120', '', '', '', CAM_EX]
+  - [Camera, SETEXPOSURE, UB101652, '120', '', '', '', CAM_EX]
   - [Flow, DELAY, '0.3', '', '', '', '', FLOW_EX, '', 'let the sensor settle']
-  - [Camera, CAPTURE, UB101256, '*img.path', '*img.color', '', '', CAM_EX, '', 'save it, and keep it in memory']
+  - [Camera, CAPTURE, UB101652, '*img.path', '*img.color', '', '', CAM_EX, '', 'save it, and keep it in memory']
   - [Flow, DELAY, '0.1', '', '', '', '', FLOW_EX]
   - [ImageProcess, BGR2CONT, '*img.color', '', img.contours, '*img.binary', '180', IMPRO_EX]
   - [Flow, J, DONE]
@@ -98,7 +104,7 @@ ehandling:
 # Runs on pass, fail, stop or crash. The operator then spends minutes clicking,
 # and this is what makes that safe.
 teardown:
-  - [Camera, SETEXPOSURE, UB101256, '120', '', '', '', '', '', 'leave the camera as found']
+  - [Camera, SETEXPOSURE, UB101652, '120', '', '', '', '', '', 'leave the camera as found']
   - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', '', '', 'select channel 1']
   - [VISA, WRITE, DP2A243200206, 'OUTP OFF', '', '', '', '', '', 'de-energise CH1']
   - [VISA, WRITE, DP2A243200206, 'INST:NSEL 2', '', '', '', '', '', 'select channel 2']
