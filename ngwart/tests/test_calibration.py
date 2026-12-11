@@ -1361,7 +1361,7 @@ def test_only_the_loaded_program_is_offered():
     for_cargo = cal.calibrations_for(CAL_DIR, cargo)
     assert {c.title for c in for_cargo} == {
         "LEDs A-F", "Button LED - UUT 1+2", "Button LED - UUT 3+4",
-        "White balance"}
+        "White balance", "Camera position and focus"}
     assert cal.calibrations_for(CAL_DIR, demo) == []
     # With nothing loaded each one still loads its own target, so all are valid.
     assert len(cal.calibrations_for(CAL_DIR, None)) == len(cal.calibrations(CAL_DIR))
@@ -1634,12 +1634,14 @@ def test_smoked_declares_no_cell_nothing_writes():
     """A name for a dead cell is worse than no name: it reads as a result."""
     from ngwart.engine.loaders import load
 
+    # G was cargo's button indicator and is dead here -- but smoked has nine
+    # indicators of its own, A to I, so G is a live one again.
     smoked = load("programs/smoked/smoked.yaml")
     dead = ("i_idle", "i_on2", "uut2.", "uut3.", ".off.", ".on2.", ".btn.",
-            "u12_off", "u12_btn", "u12_on2", "u34_", "led.u0.g", "led.u1.g")
+            "u12_off", "u12_btn", "u12_on2", "u34_")
     assert not [n for n in smoked.var_sources if any(d in n for d in dead)]
     assert not [k for k in smoked.values_loaded
-                if k.startswith(("led.u2", "led.u3")) or ".g." in k]
+                if k.startswith(("led.u2", "led.u3"))]
 
 
 def test_smoked_has_its_own_calibrations_and_values():
@@ -1654,7 +1656,7 @@ def test_smoked_has_its_own_calibrations_and_values():
 
     mine = [c for c in cal.calibrations(CAL_DIR) if c.group == "smoked"]
     assert {c.title for c in mine} == {
-        "LEDs A-F", "White balance", "Camera position and focus"}
+        "LEDs A-I", "White balance", "Camera position and focus"}
     assert all(c.target.endswith("smoked.yaml") for c in mine)
 
     # One coordinate calibration, and it covers every site.
@@ -1682,7 +1684,28 @@ def test_smoked_captures_power_only_two_boards():
                     if "EIMAN" in (r.comment or "").upper()]
 
 
-def test_unmeasured_coordinates_are_separate_sites():
+#: smoked's values as they were before its fixture was taught: A-F at their
+#: first positions, G-I never measured. The tests below are about coordinates
+#: nobody has measured yet, so they need a table in that state -- and since
+#: 2026-10-06 the shipped one is not.
+UNCALIBRATED_SMOKED = pathlib.Path("tests/fixtures/smoked-values-uncalibrated.json")
+
+
+def _uncalibrated_smoked(tmp_path):
+    """smoked.yaml reading those values, both copied into tmp_path."""
+    import shutil
+
+    shutil.copytree("programs/smoked", tmp_path / "smoked")
+    program = tmp_path / "smoked" / "smoked.yaml"
+    values = tmp_path / "smoked" / "smoked-values.json"
+    shutil.copy(UNCALIBRATED_SMOKED, values)
+    program.write_text(program.read_text(encoding="utf-8").replace(
+        "values: programs/smoked/smoked-values.json",
+        f"values: {values.as_posix()}"), encoding="utf-8")
+    return program, values
+
+
+def test_unmeasured_coordinates_are_separate_sites(tmp_path):
     """Absence of a position is not a position.
 
     Grouping by (uut, cx, cy) put every not-yet-measured coordinate on one
@@ -1692,7 +1715,8 @@ def test_unmeasured_coordinates_are_separate_sites():
     """
     from ngwart.engine.loaders import load
 
-    smoked = load("programs/smoked/smoked.yaml")
+    program, _ = _uncalibrated_smoked(tmp_path)
+    smoked = load(str(program))
     sites, _ = cal.sites_from_program(smoked)
     unmeasured = [s for s in sites if not s.known]
     assert len(unmeasured) == 6                   # G, H and I on both boards
@@ -1714,16 +1738,10 @@ def test_a_first_measurement_creates_a_usable_entry(tmp_path):
     reads it.
     """
     import json as _json
-    import shutil
 
     from ngwart.engine.loaders import load
 
-    shutil.copytree("programs/smoked", tmp_path / "smoked")
-    program = tmp_path / "smoked" / "smoked.yaml"
-    values = tmp_path / "smoked" / "smoked-values.json"
-    program.write_text(program.read_text(encoding="utf-8").replace(
-        "values: programs/smoked/smoked-values.json",
-        f"values: {values.as_posix()}"), encoding="utf-8")
+    program, values = _uncalibrated_smoked(tmp_path)
 
     sites, _ = cal.sites_from_program(load(str(program)))
     for n, site in enumerate(s for s in sites if not s.known):
@@ -1745,14 +1763,12 @@ def test_a_first_measurement_creates_a_usable_entry(tmp_path):
 def test_an_unclicked_coordinate_is_left_out_rather_than_blanked(tmp_path):
     """Writing an empty value would trade a clear error for a confusing one."""
     import json as _json
-    import shutil
 
     from ngwart.engine.loaders import load
 
-    values = tmp_path / "smoked-values.json"
-    shutil.copy("programs/smoked/smoked-values.json", values)
+    program, values = _uncalibrated_smoked(tmp_path)
 
-    sites, _ = cal.sites_from_program(load("programs/smoked/smoked.yaml"))
+    sites, _ = cal.sites_from_program(load(str(program)))
     cal.write_coords(str(values), sites, {"calibration": "LEDs A-I"})
 
     doc = _json.loads(values.read_text(encoding="utf-8"))
@@ -1765,31 +1781,33 @@ def test_an_unclicked_coordinate_is_left_out_rather_than_blanked(tmp_path):
     assert "led.u0.a.cont" in claimed
 
 
-def test_smoked_ships_uncalibrated_on_purpose():
-    """G, H and I have never been measured, and the table says so loudly.
+def test_unmeasured_coordinates_refuse_to_run(tmp_path):
+    """G, H and I unmeasured, and the table says so loudly, by name.
 
-    Inventing coordinates for them would be worse than refusing to run: a
-    plausible-looking point near a real indicator finds the wrong blob and
-    passes.
+    How smoked shipped until its fixture was taught. Inventing coordinates
+    would be worse than refusing to run: a plausible-looking point near a
+    real indicator finds the wrong blob and passes.
     """
     from ngwart.engine.loaders import load
     from ngwart.engine.registry import REGISTRY
     from ngwart.engine.validator import validate
 
-    smoked = load("programs/smoked/smoked.yaml")
+    program, _ = _uncalibrated_smoked(tmp_path)
+    smoked = load(str(program))
     errors = [str(d) for d in validate(smoked, REGISTRY) if d.is_error]
     assert len(errors) == 12                      # cont and leds, G-I, x2
     assert all(any(f".{x}." in e for x in "ghi") for e in errors)
 
 
-def test_an_unmeasured_site_reads_as_unmeasured(app):
+def test_an_unmeasured_site_reads_as_unmeasured(app, tmp_path):
     """0,0 is a placeholder. Shown as a coordinate, it reads as a position."""
     import numpy as np
 
     from ngwart.engine.loaders import load
     from ngwart.ui.calibration_window import CalibrationWindow
 
-    sites, notes = cal.sites_from_program(load("programs/smoked/smoked.yaml"))
+    program, _ = _uncalibrated_smoked(tmp_path)
+    sites, notes = cal.sites_from_program(load(str(program)))
     frame = np.zeros((972, 1296, 3), dtype=np.uint8)
     window = CalibrationWindow(
         sites, cal.Capture(frame=frame, binary=frame[:, :, 0].copy()),
