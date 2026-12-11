@@ -6,12 +6,13 @@ pointing at modules defined earlier.
 
 from __future__ import annotations
 
-from . import camera, core, flow, imageproc, product, serialbus, shell, uiverbs, visa
+from . import (camera, core, flow, imageproc, product, publish, serialbus, shell,
+               uiverbs, visa)
 from .legacy import adopt, adopt_directory
 
 __all__ = [
-    "camera", "core", "flow", "imageproc", "product", "serialbus", "shell",
-    "uiverbs", "visa", "adopt", "adopt_directory", "summary",
+    "camera", "core", "flow", "imageproc", "product", "publish", "serialbus",
+    "shell", "uiverbs", "visa", "adopt", "adopt_directory", "summary",
 ]
 
 

@@ -289,6 +289,44 @@ Three properties it is built around:
 - **Telemetry failures are never test failures.** Every socket path swallows
   its own exceptions.
 
+## Results on the website
+
+[ngwart.genhttp.run](https://ngwart.genhttp.run/) explains how the station
+works and what each product's test checks, and lists every board the stations
+send it — verdict, serial and every point with its limits — live, behind a
+view key. Its source is `website/`, a GenHTTP lambda; see
+`website/docs/decisions.md`.
+
+Each product table ends its SAVE section with:
+
+```yaml
+- [Publish, RESULTS, 'https://ngwart.genhttp.run/station/results']
+```
+
+It sends the boards of this cycle and is best effort by design:
+
+- **Three seconds at most.** The POST runs on a thread of its own and the
+  step waits no longer, whatever the network does — DNS included, which a
+  socket timeout does not cover.
+- **Never a failure.** Offline, refused or slow, it is a warning in the log;
+  it never routes to a handler and never kills a unit. Nothing is retried.
+- **The key is the station's.** `NGWART_RESULTS_KEY` in the station's
+  environment (column 3 may name another variable) must match `STATION_KEY`
+  in the site's editor. It is never in a table: the tables are in git.
+
+```powershell
+setx NGWART_RESULTS_KEY "<the station key>"   # once per station, then restart ngwart
+```
+
+Simulated runs are sent too, marked as such; the site hides them unless asked.
+A serial is sent when the table scanned one this cycle (`VALIDATE_BCODE`).
+
+To put a change to `website/` online (the editor key never goes in a file):
+
+```powershell
+$env:GENHTTP_EDITOR_KEY = "<editor key>"; py tools/deploy_website.py "what changed"
+```
+
 ## Statistics
 
 Every finished run is written to `ngwart-history.db` (SQLite, alongside the
@@ -499,6 +537,7 @@ py run.py verbs --module Flow --long
 | `GlobalVISAManager` | 6 | SCPI write/query/measure with limits |
 | `BaluffManager` | 6 | capture, properties, white balance |
 | `CargoManager` | 3 | product validators |
+| `PublishManager` | 1 | results to the website, best effort |
 
 ### The serial matrix
 
