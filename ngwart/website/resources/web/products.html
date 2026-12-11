@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Products and their tests - ngwart</title>
+  <meta name="description" content="What each product's end-of-line test checks on the ngwart stations: 1168ESG, PRIVACY, SMOKED and CARGO - boards per fixture, sequence, limits and calibrations.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b63b6"/><path d="M5 18h5l3-8 4 13 3-9 2 4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ngwart <small>end-of-line test</small>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="./">How it works</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom:0">
+    <p class="eyebrow">Products</p>
+    <h1>Four products, one way of testing them</h1>
+    <p class="lead">Each product has its fixture, its table, its values file and its calibrations. Everything else
+      &mdash; detection, power, verdicts, records &mdash; they share.</p>
+    <ul class="chips">
+      <li><a href="#esg">1168ESG</a></li>
+      <li><a href="#privacy">PRIVACY</a></li>
+      <li><a href="#smoked">SMOKED</a></li>
+      <li><a href="#cargo">CARGO</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Side by side</h2>
+    <div class="wrap" style="margin-top:1rem">
+      <table class="data">
+        <thead>
+        <tr><th>Product</th><th class="num">Boards per cycle</th><th class="num">Points per board</th><th>Supply</th><th>What is checked</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><a href="#esg"><b>1168ESG</b></a></td><td class="num">1</td><td class="num">69</td><td>CH1 &middot; 13.5 V &middot; 2 A limit</td><td>Current, 32 voltages, 18 indicators</td></tr>
+        <tr><td><a href="#privacy"><b>PRIVACY</b></a></td><td class="num">2</td><td class="num">19</td><td>CH1 + CH2 &middot; 14 V &middot; 1 A each</td><td>Current, 9 indicators</td></tr>
+        <tr><td><a href="#smoked"><b>SMOKED</b></a></td><td class="num">2</td><td class="num">19</td><td>CH1 + CH2 &middot; 13.5 V &middot; 1 A each</td><td>Current, 9 indicators</td></tr>
+        <tr><td><a href="#cargo"><b>CARGO</b></a></td><td class="num">4</td><td class="num">28</td><td>CH1 + CH2 &middot; 13.5 V &middot; 1 A each</td><td>Current on, idle and again; 6 indicators on and off; the button</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="esg" class="product">
+    <header>
+      <h2>1168ESG</h2>
+      <span class="badge info">1 board</span>
+      <span class="badge sim">new</span>
+    </header>
+    <p class="intro">A single board on position 1, powered straight from CH1. Its current, 32 test points and 18
+      indicators are checked in that order &mdash; electrical first, so a missing rail is reported as the rail and not
+      as a row of dark indicators.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Sequence</h3>
+        <ol class="seq">
+          <li><b>Detection</b> &mdash; pin 1 is the board on position 1, pin 5 is start; the reply is read as hex.</li>
+          <li><b>Power</b> &mdash; CH1 at 13.5 V with a 2 A limit, then 1.5 s to settle.</li>
+          <li><b>Supply current</b> &mdash; <code>CURRON</code>.</li>
+          <li><b>32 voltages</b> &mdash; <code>VOLT_01</code> to <code>VOLT_32</code> on M300 channels 101 to 132
+            (MC3132 in slot 1, through its M3TB32 terminal block), each autoranged. All are read before any is judged,
+            so a failing board still leaves every voltage in its data.</li>
+          <li><b>18 indicators, one frame</b> &mdash; <code>INTENSITY_01&ndash;18</code>: lit and large enough;
+            <code>COLOR_01&ndash;18</code>: dominant colour within &plusmn;30 of the target.</li>
+          <li><b>Verdict</b> &mdash; 69 points, or the board fails.</li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <table class="data">
+          <thead><tr><th>Test</th><th>Limit</th></tr></thead>
+          <tbody>
+          <tr><td class="mono">CURRON</td><td class="num">0 &ndash; 2 A</td></tr>
+          <tr><td class="mono">VOLT_01&ndash;32</td><td class="num">&minus;1 &ndash; 15 V <span class="dim">(placeholder)</span></td></tr>
+          <tr><td class="mono">INTENSITY_01&ndash;18</td><td class="num">area &gt; 15 px</td></tr>
+          <tr><td class="mono">COLOR_01&ndash;18</td><td class="num">BGR 194,220,250 &plusmn;30 <span class="dim">(placeholder)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="chips"><li>Camera position and focus</li><li>LEDs 01-18</li><li>White balance</li></ul>
+    <p class="callout note small">The indicator positions, their colour and the voltage limits are placeholders until
+      the fixture has been calibrated and each test point's value is known.</p>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="privacy" class="product">
+    <header>
+      <h2>PRIVACY</h2>
+      <span class="badge info">2 boards</span>
+    </header>
+    <p class="intro">Two boards, each switched onto a supply channel of its own by the relay board. One frame reads all
+      eighteen indicators &mdash; nine per board, A to I &mdash; for brightness and colour.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Sequence</h3>
+        <ol class="seq">
+          <li><b>Detection</b> &mdash; both positions, and start.</li>
+          <li><b>Power</b> &mdash; the relay board puts each board on CH1 or CH2; 14 V, 1 A each.</li>
+          <li><b>Supply current</b> &mdash; <code>CURRON1</code> for each board.</li>
+          <li><b>Nine indicators per board, one frame</b> &mdash; <code>INTENSITY_A&ndash;I</code> and
+            <code>COLOR_A&ndash;I</code>.</li>
+          <li><b>Verdict</b> &mdash; a verdict per board.</li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <table class="data">
+          <thead><tr><th>Test</th><th>Limit</th></tr></thead>
+          <tbody>
+          <tr><td class="mono">CURRON1</td><td class="num">0.262 &ndash; 0.370 A</td></tr>
+          <tr><td class="mono">INTENSITY_A&ndash;I</td><td class="num">area &gt; 15 px</td></tr>
+          <tr><td class="mono">COLOR_A&ndash;I</td><td class="num">BGR 194,220,250 &plusmn;30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="chips"><li>Camera position and focus</li><li>LEDs A-I</li><li>White balance</li></ul>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="smoked" class="product">
+    <header>
+      <h2>SMOKED</h2>
+      <span class="badge info">2 boards</span>
+    </header>
+    <p class="intro">Tested on cargo's fixture without its electromagnets or button indicator: two boards, powered once
+      and read once &mdash; nine indicators each.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Sequence</h3>
+        <ol class="seq">
+          <li><b>Detection</b> &mdash; both positions, and start.</li>
+          <li><b>Power</b> &mdash; one board per supply channel; 13.5 V, 1 A each.</li>
+          <li><b>Supply current</b> &mdash; <code>CURRON1</code> for each board.</li>
+          <li><b>Nine indicators per board, one frame</b> &mdash; <code>INTENSITY_A&ndash;I</code> and
+            <code>COLOR_A&ndash;I</code>.</li>
+          <li><b>Verdict</b> &mdash; a verdict per board.</li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <table class="data">
+          <thead><tr><th>Test</th><th>Limit</th></tr></thead>
+          <tbody>
+          <tr><td class="mono">CURRON1</td><td class="num">0.09 &ndash; 0.11 A</td></tr>
+          <tr><td class="mono">INTENSITY_A&ndash;I</td><td class="num">area &gt; 15 px</td></tr>
+          <tr><td class="mono">COLOR_A&ndash;I</td><td class="num">BGR 176,224,241 &plusmn;30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="chips"><li>Camera position and focus</li><li>LEDs A-I</li><li>White balance</li></ul>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="cargo" class="product">
+    <header>
+      <h2>CARGO</h2>
+      <span class="badge info">4 boards</span>
+    </header>
+    <p class="intro">Four boards in two pairs. Besides its indicators, every board's button is tested: electromagnets on
+      the fixture press it, and the board has to answer.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Sequence, for boards 1+2 and then 3+4</h3>
+        <ol class="seq">
+          <li><b>Power the pair</b> &mdash; supply current on, <code>CURRON1</code>.</li>
+          <li><b>Indicators A&ndash;F lit</b> &mdash; brightness and colour.</li>
+          <li><b>The electromagnets press the button</b> &mdash; indicators A&ndash;F must go dark.</li>
+          <li><b>Idle current</b> &mdash; <code>CURRIDLE</code>.</li>
+          <li><b>A second press</b> &mdash; the button's own indicator, <code>INTENSITY_G</code>, in a frame exposed for
+            30 ms.</li>
+          <li><b>On again</b> &mdash; indicators A&ndash;F lit once more, and the current, <code>CURRON2</code>.</li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <table class="data">
+          <thead><tr><th>Test</th><th>Limit</th></tr></thead>
+          <tbody>
+          <tr><td class="mono">CURRON1, CURRON2</td><td class="num">0.163 &ndash; 0.271 A</td></tr>
+          <tr><td class="mono">CURRIDLE</td><td class="num">0.009 &ndash; 0.015 A</td></tr>
+          <tr><td class="mono">INTENSITY_A&ndash;F</td><td class="num">area &gt; 50 px; dark after the press</td></tr>
+          <tr><td class="mono">INTENSITY_G</td><td class="num">area &gt; 5 px at 30 ms</td></tr>
+          <tr><td class="mono">COLOR_A&ndash;F</td><td class="num">BGR 240,240,240 &plusmn;30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="chips"><li>Camera position and focus</li><li>LEDs A-F</li><li>Button LED - UUT 1+2</li><li>Button LED - UUT 3+4</li><li>White balance</li></ul>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>And a demo</h3>
+      <p class="dim">A two-board demo table runs end to end against simulated instruments &mdash; detection, power,
+        measurements with limits, a camera check, verdicts and teardown &mdash; for trying ngwart without a fixture.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>ngwart &middot; the end-of-line test sequencer</span>
+    <a href="https://genhttp.dev/" rel="nofollow">Made with GenHTTP Lambda</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How the end-of-line test station works - ngwart</title>
+  <meta name="description" content="ngwart runs end-of-line PCBA tests from one table per product: detection, power, measurements, a camera check of every indicator, a verdict for every board, and a record of everything measured.">
+  <!-- an internal tool: kept out of search engines -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b63b6"/><path d="M5 18h5l3-8 4 13 3-9 2 4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ngwart <small>end-of-line test</small>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="./" aria-current="page">How it works</a>
+      <a href="products.html">Products</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">End-of-line PCBA test</p>
+    <h1>One table per product.<br>A verdict for every board.</h1>
+    <p class="lead">ngwart is the sequencer behind the test stations at the end of the line. Each product's test is a
+      table: find the boards on the fixture, power them, measure them, look at every indicator with a camera, and decide.
+      ngwart checks the table before anything is powered, runs it board after board, and keeps everything it measured.</p>
+    <div class="actions">
+      <a class="button primary" href="products.html">The products</a>
+      <a class="button" href="results.html">Live results</a>
+    </div>
+    <dl class="facts">
+      <div><dt>4</dt><dd>products with a production table</dd></div>
+      <div><dt>1&ndash;4</dt><dd>boards tested together on one fixture</dd></div>
+      <div><dt>69</dt><dd>points judged on every 1168ESG board</dd></div>
+      <div><dt>&le; 3 s</dt><dd>all an offline station loses per board to this site</dd></div>
+    </dl>
+  </section>
+
+  <section id="table">
+    <h2>A test is a table</h2>
+    <p class="intro">Every row is one instruction: a module, a verb, up to five arguments, the handler to go to if it
+      fails, which boards it is for, and a comment. These rows are from 1168ESG: bring the supply up, read the first test
+      point on the data logger, judge it, and look for the first indicator in the camera frame.</p>
+    <div class="sheet">
+      <table>
+        <thead>
+        <tr>
+          <th>Module <span>C0</span></th><th>Verb <span>C1</span></th><th>Arguments <span>C2&ndash;C6</span></th>
+          <th>On error <span>C7</span></th><th>Boards <span>C8</span></th><th>Comment <span>C9</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>VISA</td><td class="verb">WRITE</td><td>supply &middot; VOLT 13.5V</td><td>VISA_EX</td><td>0</td><td class="note">Output at 13.5 V</td></tr>
+        <tr><td>VISA</td><td class="verb">WRITE</td><td>supply &middot; CURR 2A</td><td>VISA_EX</td><td>0</td><td class="note">Current limit 2 A</td></tr>
+        <tr><td>VISA</td><td class="verb">MEASURE</td><td>M300 &middot; MEAS:VOLT:DC? AUTO,DEF,(@101) &rarr; uut0.v01.value</td><td>VISA_EX</td><td>0</td><td class="note">Test point 1, channel 101</td></tr>
+        <tr><td>Flow</td><td class="verb">EVAFLOAT</td><td>-1,15 &middot; *uut0.v01.value &middot; 0,VOLT_01</td><td>FLOW_EX</td><td>0</td><td class="note">Judge it and record it</td></tr>
+        <tr><td>ImageProcess</td><td class="verb">EVALCONT</td><td>contours &middot; *led.u0.01.cont &middot; 0,INTENSITY_01</td><td>IMPRO_EX</td><td>0</td><td class="note">Is indicator 01 lit?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid three">
+      <div class="card">
+        <span class="tag">Sections</span>
+        <h3>Set up once, then loop</h3>
+        <p class="dim">Config opens the ports, instruments and camera once. Exec is the cycle, run for every board.
+          Ehandling holds the handlers a failing row jumps to. Teardown runs at the end, whatever happened.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Names, not cells</span>
+        <h3>Readable rows</h3>
+        <p class="dim">Values live in a data store addressed as line, column and page. A table names them &mdash;
+          <code>uut0.v01.value</code> rather than <code>0,0,2</code> &mdash; and constants such as indicator positions
+          come from the product's values file, which calibration rewrites.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Checked before power</span>
+        <h3>Mistakes found cold</h3>
+        <p class="dim">Before a run, the whole table is checked: every verb known, every argument there, every jump and
+          data reference resolvable, every value present. A typo shows with the fixture cold, not at row 200 with the
+          supply on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cycle">
+    <h2>One cycle on the fixture</h2>
+    <p class="intro">A fixture table loops: test the boards in front of the operator, wait for them to come out, start
+      again. Every product follows the same shape.</p>
+    <ol class="flow">
+      <li><b>TOP</b><span>Supply at 0 V and off, relays open, the data store cleared for the next board.</span></li>
+      <li><b>DETECTION</b><span>Ask the control board until start is given; a position with no board is left out.</span></li>
+      <li><b>START</b><span>Timer, date code, and a folder for this board's log and pictures.</span></li>
+      <li><b>POWER</b><span>Switch the boards onto the supply and bring it to the product's voltage and limit.</span></li>
+      <li><b>MEASURE</b><span>Supply current &mdash; and on 1168ESG, 32 voltages on the data logger.</span></li>
+      <li><b>CAMERA</b><span>One frame with the indicators lit: each one found, sized and its colour checked.</span></li>
+      <li><b>VALIDATE</b><span>A verdict per board from what it measured. A failure, or too few points, fails it.</span></li>
+      <li><b>SHUTDOWN</b><span>Supply off, relays open.</span></li>
+      <li><b>SAVE</b><span>LOG.txt and DATA.txt beside the pictures &mdash; and the board sent to this site.</span></li>
+      <li><b>REMOVE</b><span>Wait for start to be released, then back to TOP.</span></li>
+    </ol>
+    <div class="callout">
+      <p>Detection is one question to the control board &mdash; an STM32 reading the fixture's IO pins. It answers with
+        the pins as one hexadecimal number: positions 1 to 4 in bits 0 to 3, start in bit 4. All four boards in with
+        start given is <code>1F</code>; one board on position 1 is <code>11</code>. The answer is converted from hex
+        before it is compared, so <code>11</code> is never read as eleven.</p>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>Built so a board is never passed by mistake</h2>
+    <p class="intro">A station that is wrong in the board's favour ships a bad board. Everything below exists to make
+      that impossible rather than unlikely.</p>
+    <div class="grid two">
+      <div class="card"><h3>Each board stands alone</h3><p class="dim">A fixture tests up to four boards at once. A
+        failure takes that board out of the cycle &mdash; its remaining steps are skipped &mdash; while the others
+        carry on.</p></div>
+      <div class="card"><h3>Failures go somewhere</h3><p class="dim">Every row names the handler it diverts to when it
+        fails: serial, instrument, camera, vision. The handlers shut the fixture down and save what was measured.</p></div>
+      <div class="card"><h3>A pass needs evidence</h3><p class="dim">A board with nothing measured, or fewer points than
+        the table expects, fails. A position found empty at detection is not a board that was tested.</p></div>
+      <div class="card"><h3>The supply always goes off</h3><p class="dim">Teardown runs on pass, fail, operator stop or
+        crash. A teardown step that fails is logged, and the rest still run.</p></div>
+      <div class="card"><h3>Hardware is handed back</h3><p class="dim">Ports, instruments and cameras are closed after
+        every run, so the next program never finds a port still held.</p></div>
+      <div class="card"><h3>Every instrument can be simulated</h3><p class="dim">The supply tracks its setpoints, the
+        control board answers detection, the data logger reads its channels and the camera renders lit indicators
+        &mdash; so a table is tried at a desk before it reaches a fixture.</p></div>
+    </div>
+  </section>
+
+  <section id="calibration">
+    <h2>Calibration from the station</h2>
+    <p class="intro">A camera that moves a few pixels makes every indicator look dead. Calibration is a menu on the
+      station with the entries of the loaded product, and it rewrites only that product's values file &mdash; never
+      the table.</p>
+    <div class="grid three">
+      <div class="card"><span class="tag">1</span><h3>Camera position and focus</h3><p class="dim">Powers the boards
+        and keeps them lit while the camera is aimed and focused, with a sharpness figure that peaks when the focus is
+        right.</p></div>
+      <div class="card"><span class="tag">2</span><h3>White balance</h3><p class="dim">Measures the camera's colour
+        gains against lit indicators rather than a dark fixture, and keeps them for the test to apply.</p></div>
+      <div class="card"><span class="tag">3</span><h3>Indicator positions</h3><p class="dim">Takes the frame the test
+        would take and lets the operator click each indicator. A click stores the blob's centre exactly as the test
+        computes it. Drift is drawn as arrows: parallel arrows mean the camera moved.</p></div>
+    </div>
+    <p class="small dim" style="margin-top:1rem">Each calibration also writes a record of what moved, by how much, and
+      which tests read each position.</p>
+  </section>
+
+  <section id="instruments">
+    <h2>Instruments</h2>
+    <p class="intro">Every instrument sits behind the same small interface, with a real and a simulated side, so a
+      table never depends on how a device is reached.</p>
+    <div class="wrap">
+      <table class="data">
+        <thead><tr><th>Instrument</th><th>Reached over</th><th>Used for</th></tr></thead>
+        <tbody>
+        <tr><td>Control board (STM32)</td><td>USB serial</td><td>Board positions and the start input; resetting its outputs</td></tr>
+        <tr><td>Bench supply (Rigol)</td><td>SCPI over VISA</td><td>Powering the boards and measuring their current</td></tr>
+        <tr><td>Data logger (Rigol M300, MC3132)</td><td>SCPI over VISA</td><td>32 DC voltages on 1168ESG, each channel autoranged</td></tr>
+        <tr><td>Industrial camera (Balluff)</td><td>mvIMPACT</td><td>A frame per check: exposure, white balance, area of interest</td></tr>
+        <tr><td>Relay boards (Denkovi)</td><td>USB serial</td><td>Switching boards onto supply channels; cargo's electromagnets</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="records">
+    <h2>What every board leaves behind</h2>
+    <div class="grid three">
+      <div class="card"><h3>A folder per board</h3><p class="dim">LOG.txt with every step, DATA.txt with every value,
+        and the colour and thresholded pictures the verdict was made from.</p></div>
+      <div class="card"><h3>History and statistics</h3><p class="dim">Every run goes into the station's history:
+        first-pass yield counted in boards rather than points, a Pareto of failures, and search by test or serial.</p></div>
+      <div class="card"><h3>This site</h3><p class="dim">When the station is online it sends each board here &mdash;
+        verdict, serial and every point with its limits. It waits three seconds at most, and a site it cannot reach is
+        a line in the log, never a failed board. <a href="results.html">See the results</a>.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>ngwart &middot; the end-of-line test sequencer</span>
+    <a href="https://genhttp.dev/" rel="nofollow">Made with GenHTTP Lambda</a>
+  </div>
+</footer>
+</body>
+</html>

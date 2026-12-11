@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Results from the test stations - ngwart</title>
+  <meta name="description" content="Every board the ngwart test stations sent: verdict, serial and each measured value with its limits, live as they are tested.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b63b6"/><path d="M5 18h5l3-8 4 13 3-9 2 4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ngwart <small>end-of-line test</small>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="./">How it works</a>
+      <a href="products.html">Products</a>
+      <a href="results.html" aria-current="page">Results</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- shown until the view key has been given -->
+  <section id="lock" class="lockbox" hidden>
+    <div class="card">
+      <p class="eyebrow">Results</p>
+      <h2>Open the results</h2>
+      <p class="dim">The stations send every board here, serial numbers and measurements included, so the results open
+        only with the view key &mdash; <code>VIEW_KEY</code> in the site's editor.</p>
+      <form id="unlock">
+        <label for="key" class="small dim">View key</label>
+        <input id="key" type="password" autocomplete="current-password" required>
+        <button class="button primary">Open the results</button>
+        <p class="error" id="lock-error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="problem" class="lockbox" hidden>
+    <div class="card">
+      <h2>The results could not be loaded</h2>
+      <p class="problem" id="problem-text"></p>
+      <button class="button" id="retry">Try again</button>
+    </div>
+  </section>
+
+  <div id="dashboard" hidden>
+    <div class="toolbar">
+      <h1>Results</h1>
+      <span class="live" id="live" aria-live="polite">Connecting&hellip;</span>
+      <span class="spacer"></span>
+      <label class="switch"><input type="checkbox" id="simulated"> Include simulated runs</label>
+      <button class="button quiet" id="leave">Close</button>
+    </div>
+
+    <div class="tiles" id="tiles" aria-label="Products"></div>
+
+    <div class="panels">
+      <div class="wrap">
+        <div class="filters">
+          <select id="product" aria-label="Product"><option value="">All products</option></select>
+          <div class="segmented" role="group" aria-label="Result">
+            <button type="button" data-result="" aria-pressed="true">All</button>
+            <button type="button" data-result="pass" aria-pressed="false">Passed</button>
+            <button type="button" data-result="fail" aria-pressed="false">Failed</button>
+          </div>
+          <input type="search" id="search" placeholder="Serial, failed test or station" aria-label="Search">
+        </div>
+        <div style="overflow-x:auto">
+          <table class="boards">
+            <thead>
+            <tr><th>Tested</th><th>Product</th><th class="num">Unit</th><th>Serial</th><th>Result</th><th>First failure</th><th>Station</th><th class="num">Points</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty" hidden>No boards here yet. They appear the moment a station sends one.</p>
+        <div class="more" id="more" hidden><button class="button" id="more-button">Load older boards</button></div>
+      </div>
+
+      <aside class="card failures">
+        <h3>Failing most</h3>
+        <p class="small dim">Failed boards by the first test they failed.</p>
+        <ol id="failures"></ol>
+        <p class="small dim" id="no-failures" hidden>No failed boards.</p>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="head">
+      <div>
+        <h2 id="detail-title">Board</h2>
+        <p class="small dim" id="detail-sub"></p>
+      </div>
+      <button class="button quiet" id="detail-close">Close</button>
+    </div>
+    <div class="body">
+      <dl class="meta" id="detail-meta"></dl>
+      <label class="switch small"><input type="checkbox" id="only-failed"> Only failed points</label>
+      <div class="wrap" style="margin-top:.75rem">
+        <table class="data" id="points">
+          <thead><tr><th>Test</th><th class="num">Measured</th><th class="num">Low</th><th class="num">High</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>ngwart &middot; the end-of-line test sequencer</span>
+    <a href="https://genhttp.dev/" rel="nofollow">Made with GenHTTP Lambda</a>
+  </div>
+</footer>
+<script src="results.js" type="module"></script>
+</body>
+</html>
