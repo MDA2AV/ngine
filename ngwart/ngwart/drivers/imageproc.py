@@ -292,6 +292,17 @@ def evalcont(ctx, row):
 
     area, centroid = _find_at(cv2, contours, cx, cy, tol, cal, noise)
     found = area is not None
+    floor = MIN_CONTOUR_PIXELS if noise is None else noise
+
+    # Nothing above the floor: look again in the same window with no floor at
+    # all. Not to change the verdict -- the floor still decides, and this stays
+    # a FAIL -- but so the record says how close it came. NOT_FOUND made a
+    # 19 px LED against a 20 px floor read exactly like a dark one, and that is
+    # the difference between a limit set too tight and a dead indicator.
+    below = None
+    if not found:
+        below, centroid = _find_at(cv2, contours, cx, cy, tol, cal, noise=0)
+
     if ctx.debug:
         near = [d for d in ctx.debug.describe_contours(contours, cal)
                 if d["centroid"] and abs(d["centroid"][0] - cx) < tol * 8
@@ -300,21 +311,34 @@ def evalcont(ctx, row):
             "target": {"cx": cx, "cy": cy, "tol": tol,
                        "minarea": minarea, "cal": cal},
             "found": found, "area": area, "centroid": centroid,
-            "noise_floor": MIN_CONTOUR_PIXELS if noise is None else noise,
+            "below_floor_area": below,
+            "noise_floor": floor,
             "contours_total": len(contours),
             "contours_near_target": near,
         })
         ctx.debug.note(
             f"row {row.index} {test_id}: window ({cx},{cy})+/-{tol} "
-            f"-> {'area ' + str(area) if found else 'NOT FOUND'}; "
+            f"-> {'area ' + str(area) if found else 'NOT FOUND'}"
+            f"{'' if below is None else f' (largest below floor: {below})'}; "
             f"{len(near)} contour(s) nearby")
     if found:
         ctx.log(f"{test_id}: contour at {centroid}, calibrated area {area}")
+    elif below is not None:
+        ctx.log(f"{test_id}: contour at {centroid}, calibrated area {below} -- "
+                f"below the {floor:g}px noise floor, so not counted", "warn")
     else:
         ctx.log(f"{test_id}: no contour within {tol}px of ({cx}, {cy})", "warn")
 
     result = "PASS" if found and area > minarea else "FAIL"
-    measured = area if found else "NOT_FOUND"
+    # An area whenever there was a blob to measure; NOT_FOUND only when the
+    # window held nothing at all. A zero there would read as a measurement of
+    # something, and "dim" and "dark" are worth telling apart.
+    if found:
+        measured = area
+    elif below is not None:
+        measured = below
+    else:
+        measured = "NOT_FOUND"
     _publish(ctx, row, kill_index, test_id, result, measured, minarea)
     _store_triplet(ctx, row, measured, result, test_id)
 

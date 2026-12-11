@@ -609,13 +609,51 @@ def test_evalcont_picks_the_largest_in_window_contour_not_the_nearest():
 
 
 def test_evalcont_ignores_contours_below_the_noise_floor():
+    """The floor decides the verdict, even when the blob beats the limit.
+
+    Here the limit is 10 and the blob is about 20 -- above the limit, below
+    the default 50 px floor. It must still FAIL: reporting its area is for the
+    operator, and must never turn into a pass.
+    """
+    cv2 = pytest.importorskip("cv2")
     ctx = _contour_ctx()
-    ctx.set_data("0,0,0", _blobs((200, 200, 3)), stringify=False)   # ~28 px
+    blobs = _blobs((200, 200, 3))                                    # ~28 px lit
+    ctx.set_data("0,0,0", blobs, stringify=False)
     call(ctx, "Vision", "EVALCONT",
          row("Vision", "EVALCONT", "*0,0,0", "200,200,40,10,1",
              "1,0,0;1,1,0;1,2,0", "min", "0,INTENSITY_A"))
     assert ctx.get_data("1,1,0") == "FAIL"
-    assert ctx.get_data("1,0,0") == "NOT_FOUND"
+    assert float(ctx.get_data("1,0,0")) == cv2.contourArea(blobs[0])
+
+
+def test_evalcont_reports_how_close_a_dim_led_came():
+    """The smoked case: 15 px floor and limit, an LED that thresholds to less.
+
+    NOT_FOUND made this indistinguishable from a dark LED. The area says it is
+    lit and just short -- a limit question, not a hardware one.
+    """
+    cv2 = pytest.importorskip("cv2")
+    ctx = _contour_ctx()
+    blobs = _blobs((200, 200, 2))
+    area = cv2.contourArea(blobs[0])
+    assert 0 < area < 15, f"fixture blob is {area} px, expected under the floor"
+    ctx.set_data("0,0,0", blobs, stringify=False)
+    call(ctx, "Vision", "EVALCONT",
+         row("Vision", "EVALCONT", "*0,0,0", "200,200,10,15,1,15",
+             "1,0,0;1,1,0;1,2,0", "min", "0,INTENSITY_A"))
+    assert ctx.get_data("1,1,0") == "FAIL"
+    assert float(ctx.get_data("1,0,0")) == area
+    assert ctx.record.points[-1].measured == str(area), "history keeps the area"
+
+
+def test_evalcont_still_measures_above_the_floor_as_before():
+    ctx = _contour_ctx()
+    ctx.set_data("0,0,0", _blobs((200, 200, 8)), stringify=False)
+    call(ctx, "Vision", "EVALCONT",
+         row("Vision", "EVALCONT", "*0,0,0", "200,200,10,20,1,20",
+             "1,0,0;1,1,0;1,2,0", "min", "0,INTENSITY_A"))
+    assert ctx.get_data("1,1,0") == "PASS"
+    assert float(ctx.get_data("1,0,0")) > 20
 
 
 def test_evalcont_reports_not_found_rather_than_zero_area():
