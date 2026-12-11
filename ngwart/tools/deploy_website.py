@@ -2,6 +2,7 @@
 
     py tools/deploy_website.py "what this version changes"            saves and deploys
     py tools/deploy_website.py "what this version changes" --save     saves only
+    py tools/deploy_website.py "what it changes" --feature <id>       into a feature, online at its preview
 
 The lambda's editor key is read from GENHTTP_EDITOR_KEY -- never from a file in
 this repository, which is pushed to GitHub, and anybody holding the key can
@@ -27,6 +28,7 @@ import zipfile
 
 WEBSITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "website")
 API = "https://genhttp.dev/api/v1/lambdas/{key}/versions/zip"
+FEATURE_API = "https://genhttp.dev/api/v1/lambdas/{key}/features/{feature}/zip"
 
 
 def pack(root: str) -> bytes:
@@ -46,10 +48,15 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     change, deploy = argv[1], "--save" not in argv[2:]
+    feature = argv[argv.index("--feature") + 1] if "--feature" in argv[2:-1] else None
 
     body = pack(WEBSITE)
     query = urllib.parse.urlencode({"deploy": str(deploy).lower(), "change": change})
-    request = urllib.request.Request(API.format(key=key) + "?" + query, data=body, method="POST",
+    if feature:
+        url, method = FEATURE_API.format(key=key, feature=feature), "PUT"
+    else:
+        url, method = API.format(key=key), "POST"
+    request = urllib.request.Request(url + "?" + query, data=body, method=method,
                                      headers={"Content-Type": "application/zip"})
     try:
         with urllib.request.urlopen(request, timeout=180) as response:
@@ -58,13 +65,20 @@ def main(argv: list[str]) -> int:
         print(f"refused: {error.code} {error.read().decode('utf-8', 'replace')[:2000]}")
         return 1
 
-    deployment = answer.get("deployment") or {}
-    problems = [d for d in deployment.get("diagnostics", []) if d.get("severity") != "Hidden"]
-    print(f"version {answer.get('version')} saved ({len(body)} bytes)"
-          + (", online" if deployment.get("success") else ", NOT online" if deploy else ""))
-    for d in problems:
+    if feature:
+        # a feature answers with itself and how its preview went
+        outcome = answer.get("preview") or {}
+        saved = f"feature revision {(answer.get('feature') or {}).get('revision')}"
+        where = "online at its preview"
+    else:
+        outcome = answer.get("deployment") or {}
+        saved = f"version {answer.get('version')}"
+        where = "online"
+    print(f"{saved} saved ({len(body)} bytes)"
+          + (f", {where}" if outcome.get("success") else ", NOT online" if deploy else ""))
+    for d in outcome.get("diagnostics", []):
         print(f"  {d.get('severity')} {d.get('id')}: {d.get('message')}")
-    return 0 if deployment.get("success") or not deploy else 1
+    return 0 if outcome.get("success") or not deploy else 1
 
 
 if __name__ == "__main__":

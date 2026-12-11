@@ -20,16 +20,13 @@ board. So the call is fenced:
 * Nothing is retried. A station without a network loses three seconds a board
   at most, and its own LOG.txt, DATA.txt and history keep everything anyway.
 
-The key the site checks is read from the station's environment --
-NGWART_RESULTS_KEY, unless column 3 names another variable -- never from the
-table: the table is in git, and the key would be published with it.
+The site takes boards without a key, by the owner's choice.
 """
 
 from __future__ import annotations
 
 import datetime as _dt
 import json
-import os
 import socket
 import threading
 import urllib.error
@@ -43,18 +40,11 @@ MODULE = "PublishManager"
 #: The longest a test ever waits for the site, in seconds.
 TIMEOUT_S = 3.0
 
-#: Where the station key is read from, unless the row names another variable.
-KEY_VARIABLE = "NGWART_RESULTS_KEY"
 
-
-@verb(MODULE, "RESULTS",
-      params=[p(2, "url", doc="the site's station/results address"),
-              p(3, "key_variable", required=False,
-                doc=f"environment variable holding the station key; {KEY_VARIABLE} when blank")])
+@verb(MODULE, "RESULTS", params=[p(2, "url", doc="the site's station/results address")])
 def results(ctx, row):
     """Send this cycle's units to the site. Never fails the test."""
     url = ctx.text(row.raw(2)).strip()
-    variable = ctx.text(row.raw(3)).strip() or KEY_VARIABLE
 
     try:
         payload = build_payload(ctx)
@@ -65,13 +55,7 @@ def results(ctx, row):
         ctx.log("Results not published: nothing was measured on this board.")
         return
 
-    key = os.environ.get(variable, "").strip()
-    if not key:
-        ctx.log(f"Results not published: no station key -- set {variable} "
-                f"on this station.", "warn")
-        return
-
-    problem = post(url, payload, key, TIMEOUT_S)
+    problem = post(url, payload, TIMEOUT_S)
     if problem is None:
         ctx.log(f"Results published: {len(payload['units'])} unit(s).")
     else:
@@ -130,7 +114,7 @@ def _serial(record, uut: int, points) -> str:
     return record.barcodes.get(uut, "") if scanned else ""
 
 
-def post(url: str, payload: dict, key: str, timeout: float) -> str | None:
+def post(url: str, payload: dict, timeout: float) -> str | None:
     """POST the payload. None when the site took it, else why it did not.
 
     On a daemon thread, joined for at most ``timeout``: one still waiting
@@ -139,8 +123,7 @@ def post(url: str, payload: dict, key: str, timeout: float) -> str | None:
     """
     request = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json", "X-Station-Key": key,
-                 "User-Agent": "ngwart"})
+        headers={"Content-Type": "application/json", "User-Agent": "ngwart"})
     outcome: list[str | None] = []
 
     def send() -> None:
@@ -165,7 +148,7 @@ def post(url: str, payload: dict, key: str, timeout: float) -> str | None:
 
 
 def _message(error: urllib.error.HTTPError) -> str:
-    """The reason the site gave, where it sent one: ': STATION_KEY is not set'."""
+    """The reason the site gave, where it sent one: ': A board has 1 to 16 units.'"""
     try:
         text = error.read(500).decode("utf-8", "replace")
         message = json.loads(text).get("message", "")

@@ -293,9 +293,9 @@ Three properties it is built around:
 
 [ngwart.genhttp.run](https://ngwart.genhttp.run/) explains how the station
 works and what each product's test checks, and lists every board the stations
-send it — verdict, serial and every point with its limits — live, behind a
-view key. Its source is `website/`, a GenHTTP lambda; see
-`website/docs/decisions.md`.
+send it — verdict, serial and every point with its limits — live. There are
+no keys: anybody with the address can read it, and stations post without one.
+Its source is `website/`, a GenHTTP lambda; see `website/docs/decisions.md`.
 
 Each product table ends its SAVE section with:
 
@@ -310,13 +310,6 @@ It sends the boards of this cycle and is best effort by design:
   socket timeout does not cover.
 - **Never a failure.** Offline, refused or slow, it is a warning in the log;
   it never routes to a handler and never kills a unit. Nothing is retried.
-- **The key is the station's.** `NGWART_RESULTS_KEY` in the station's
-  environment (column 3 may name another variable) must match `STATION_KEY`
-  in the site's editor. It is never in a table: the tables are in git.
-
-```powershell
-setx NGWART_RESULTS_KEY "<the station key>"   # once per station, then restart ngwart
-```
 
 Simulated runs are sent too, marked as such; the site hides them unless asked.
 A serial is sent when the table scanned one this cycle (`VALIDATE_BCODE`).
@@ -324,7 +317,9 @@ A serial is sent when the table scanned one this cycle (`VALIDATE_BCODE`).
 To put a change to `website/` online (the editor key never goes in a file):
 
 ```powershell
-$env:GENHTTP_EDITOR_KEY = "<editor key>"; py tools/deploy_website.py "what changed"
+$env:GENHTTP_EDITOR_KEY = "<editor key>"
+py tools/deploy_website.py "what changed" --feature <id>   # try it at a feature's preview first
+py tools/deploy_website.py "what changed"                  # then as a new version, online
 ```
 
 ## Statistics

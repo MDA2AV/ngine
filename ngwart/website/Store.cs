@@ -254,9 +254,9 @@ public sealed class BoardStore(int limit)
 
     /// <summary>
     /// Asks every question the results page asks, once, as the lambda starts.
-    /// They all sit behind the view key, so a query the database cannot run
-    /// would otherwise first show as a broken page for somebody who opened it;
-    /// this puts it in the log at once, with nothing written.
+    /// A query the database cannot run would otherwise first show as a broken
+    /// page for whoever opened it next; this puts it in the log at once, with
+    /// nothing written.
     /// </summary>
     public async ValueTask<string> SelfCheckAsync()
     {

@@ -1,6 +1,6 @@
-// The results page. Opened with the view key, it shows the boards the
-// stations sent -- newest first, filtered, a page at a time -- and each new one
-// the moment it arrives, over server-sent events. Nothing here asks the site
+// The results page: the boards the stations sent -- newest first, filtered, a
+// page at a time -- and each new one the moment it arrives, over server-sent
+// events. Nothing here asks the site
 // on a timer: the list loads when the page opens or the filters change, and
 // the stream says when there is something new.
 //
@@ -41,8 +41,6 @@ async function call(path, options = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-const closed = (error) => error.status === 401 || error.status === 403;
-
 const escape = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const when = (iso) => iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'short', timeStyle: 'medium' }) : '';
@@ -56,20 +54,14 @@ function ago(iso) {
 }
 
 function show(view) {
-  $('#lock').hidden = view !== 'lock';
   $('#problem').hidden = view !== 'problem';
   $('#dashboard').hidden = view !== 'dashboard';
 }
 
 function fail(error) {
   stop();
-  if (closed(error)) {
-    show('lock');
-    $('#key').focus();
-  } else {
-    $('#problem-text').textContent = error.message;
-    show('problem');
-  }
+  $('#problem-text').textContent = error.message;
+  show('problem');
 }
 
 async function open() {
@@ -214,8 +206,8 @@ function listen() {
     state.behind = true;
 
     if (stream.readyState === EventSource.CLOSED) {
-      // refused rather than dropped: the view key changed, or the site was
-      // being redeployed. Ask once more what the answer is now.
+      // refused rather than dropped -- the site was being redeployed. Load the
+      // page's data again in a moment, which opens a new stream.
       state.stream = null;
       setTimeout(open, 3000);
     }
@@ -277,27 +269,6 @@ function drawPoints() {
 function refresh() {
   Promise.all([summary(), list()]).catch(fail);
 }
-
-$('#unlock').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const error = $('#lock-error');
-  error.textContent = '';
-
-  try {
-    await call('view', { method: 'POST', body: JSON.stringify({ key: $('#key').value }) });
-    $('#key').value = '';
-    await open();
-  } catch (e) {
-    error.textContent = e.message;
-  }
-});
-
-$('#leave').addEventListener('click', async () => {
-  stop();
-  await call('leave', { method: 'POST' }).catch(() => { });
-  rows.innerHTML = '';
-  show('lock');
-});
 
 $('#retry').addEventListener('click', open);
 

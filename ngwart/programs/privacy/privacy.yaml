@@ -429,8 +429,7 @@ exec:
   - [TestData, SAVEDATA, '*path.data']
   # To the website, when the station is online: this board's verdict, serial
   # and every point with its limits. Best effort -- three seconds at most, and
-  # a site it cannot reach is a warning in the log, never a failed board. The
-  # key comes from NGWART_RESULTS_KEY on the station, never from this table.
+  # a site it cannot reach is a warning in the log, never a failed board.
   - [Publish, RESULTS, 'https://ngwart.genhttp.run/station/results', '', '', '', '', '', '', Send this board to the website]
   - []
 

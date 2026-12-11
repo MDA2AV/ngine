@@ -4,16 +4,11 @@
 
 The source is in the ngine repository, `ngwart/website/`, beside the station it describes, and is deployed from there as a zip through the platform's REST API (`POST /api/v1/lambdas/{privateKey}/versions/zip?deploy=true`). The editor key is never written into that repository; it is the owner's.
 
-## Two keys, both secrets, both closed by default
+## No keys, by the owner's choice
 
-- `STATION_KEY` -- every station sends it in `X-Station-Key`. It is checked by the Authentication module's API-key concern in front of `station/results`, because a route that takes a JSON body has its headers released before it runs.
-- `VIEW_KEY` -- typed once into `results.html`. `POST view` answers with a cookie, and everything under `api/` sits behind a concern reading that cookie.
+The first version had two secrets: `STATION_KEY`, which a station sent to post, and `VIEW_KEY`, which opened the results. The owner removed both (2026-12-11): anybody with the address reads the results, and a station posts without a key. Do not put them back unless asked.
 
-Without a value the site refuses: a station gets 403, a browser 503 when it tries to open the results. The results are production data, so nothing is shown until the owner chooses to open them.
-
-The cookie never carries the key: it carries `HMAC-SHA256(VIEW_KEY, "ngwart results")` in hex. A copied cookie does not reveal the key, and changing the key closes every browser at once, with nothing stored. HttpOnly, SameSite Strict, Secure over HTTPS, thirty days. It is set by `view` at the root, not below a folder, because a cookie without a path belongs to the folder of the address that set it -- set at the root it covers `api/` and `api/events` at the live address and below a preview alike.
-
-Keys are compared through their SHA-256 hashes with `FixedTimeEquals`, so the time an answer takes says nothing about a guess. Secrets are read on every request rather than kept in a field, so a new value counts without a deploy.
+What that leaves open, and what bounds it: anybody who finds the address can send boards in. A post is checked and bounded (below), simulated boards are hidden unless asked for, and the oldest boards go once 25 000 are kept -- so junk can be added, but it cannot grow without end. Secrets are still switched on in the editor and hold nothing; nothing reads them.
 
 ## The data
 
@@ -40,11 +35,11 @@ Everything is bounded and refused with 400 and the reason, which the station wri
 
 `api/events` is a server-sent event stream, as `demo-live` does it. Every open stream has a bounded queue (64, the oldest dropped first); a post drops its boards into every queue and is done, so a slow browser never holds a station up. Each board is an event of type `board` with the same JSON as a row of the list. A comment every 20 seconds keeps proxies from closing a quiet stream.
 
-The page never asks on a timer. It loads when it opens or a filter changes, adds boards from the stream, and reloads the list and the tiles once when a dropped stream comes back -- so a board that arrived while it was away is not missed. A stream that is refused (the view key changed) sends the page back to the key prompt.
+The page never asks on a timer. It loads when it opens or a filter changes, adds boards from the stream, and reloads the list and the tiles once when a dropped stream comes back -- so a board that arrived while it was away is not missed. A stream that is refused (the site was being redeployed) is opened again a few seconds later, with the page's data reloaded.
 
 ## Self-check at start
 
-Every read the results page makes needs the view key, so a query the database could not run would first appear as a broken page for somebody who opened it. `BoardStore.SelfCheckAsync` asks each of them once as the lambda starts, writes nothing, and logs `results queries: ok` -- or the exception.
+A query the database could not run would first appear as a broken results page for whoever opened it next. `BoardStore.SelfCheckAsync` asks each of them once as the lambda starts, writes nothing, and logs `results queries: ok` -- or the exception.
 
 ## The pages
 
@@ -54,4 +49,4 @@ Every page carries `noindex`: this is an internal tool, not something to be foun
 
 ## The station side
 
-For context: stations publish with ngwart's `Publish RESULTS` verb, after SAVEDATA in every product's table. The POST runs on a thread of its own and the step waits at most three seconds -- DNS included -- and any failure is a warning in the station's log, never a failed board. The station key comes from the station's environment (`NGWART_RESULTS_KEY`), never from the table, which is in git.
+For context: stations publish with ngwart's `Publish RESULTS` verb, after SAVEDATA in every product's table. The POST runs on a thread of its own and the step waits at most three seconds -- DNS included -- and any failure is a warning in the station's log, never a failed board.

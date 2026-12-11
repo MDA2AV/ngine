@@ -25,22 +25,6 @@
 </header>
 
 <main>
-  <!-- shown until the view key has been given -->
-  <section id="lock" class="lockbox" hidden>
-    <div class="card">
-      <p class="eyebrow">Results</p>
-      <h2>Open the results</h2>
-      <p class="dim">The stations send every board here, serial numbers and measurements included, so the results open
-        only with the view key &mdash; <code>VIEW_KEY</code> in the site's editor.</p>
-      <form id="unlock">
-        <label for="key" class="small dim">View key</label>
-        <input id="key" type="password" autocomplete="current-password" required>
-        <button class="button primary">Open the results</button>
-        <p class="error" id="lock-error" role="alert"></p>
-      </form>
-    </div>
-  </section>
-
   <section id="problem" class="lockbox" hidden>
     <div class="card">
       <h2>The results could not be loaded</h2>
@@ -55,7 +39,6 @@
       <span class="live" id="live" aria-live="polite">Connecting&hellip;</span>
       <span class="spacer"></span>
       <label class="switch"><input type="checkbox" id="simulated"> Include simulated runs</label>
-      <button class="button quiet" id="leave">Close</button>
     </div>
 
     <div class="tiles" id="tiles" aria-label="Products"></div>
