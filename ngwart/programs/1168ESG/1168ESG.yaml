@@ -1,0 +1,637 @@
+# NGWART native program -- 1168ESG, a single-board fixture.
+#
+# One board, on position 1. The control board, the supply and the camera are
+# the ones privacy uses; what is new is the M300 data logger, which reads 32
+# test points through an MC3132 multiplexer and its M3TB32 terminal block.
+#
+# Run it with:   ngwart run programs/1168ESG/1168ESG.yaml
+#      check:    ngwart check programs/1168ESG/1168ESG.yaml
+
+meta:
+  name: 1168ESG
+  product: 1168ESG
+  source: programs/privacy/privacy.yaml
+  notes: >
+    Single-board test. Wait for a board on position 1 and the start input,
+    power it from CH1 at 13.5 V with a 2 A limit, measure the supply
+    current, 32 voltages on the M300, then take one frame and check 18
+    indicators for brightness and colour. Paths, supply channel and camera
+    serial are the ones the real fixture uses -- running this drives
+    hardware unless --simulate is given.
+
+modules:
+  Flow: FlowManager
+  UI: UIManager
+  Cargo: CargoManager
+  VISA: GlobalVISAManager
+  Camera: BaluffManager
+  Serial: WinSerialManager
+  ImageProcess: ImageProcessManager
+
+values: programs/1168ESG/1168ESG-values.json
+
+vars:
+  # board detection: the control board's reply as it came (hex), and as a
+  # number for JL and VALIDATE_DET to compare
+  det.reply:            '2,0,20'
+  det.insert:           '0,0,20'
+  det.remove:           '1,0,20'
+
+  # run identity and output paths
+  run.datecode:         '2,0,23'
+  run.timecode:         '3,0,23'
+  run.started:          '38,0,29'
+  path.day:             '4,1,23'
+  path.run:             '4,0,23'
+  path.captures:        '0,0,24'
+  path.binary:          '1,0,24'
+  path.log:             '5,0,23'
+  path.data:            '5,1,23'
+
+  # supply current (value / result / test id)
+  uut0.i_on.value:      '0,0,0'
+  uut0.i_on.result:     '0,1,0'
+  uut0.i_on.id:         '0,2,0'
+
+  # capture slots: colour file, thresholded file, contours
+  img.on.color:         '0,0,25'
+  img.on.binary:        '1,0,25'
+  img.on.contours:      '0,1,25'
+
+  # --- camera ---
+  # White-balance gains, measured by Tools > Calibrate > White balance against
+  # LIT indicators, and applied with SETWB at config time. Until this fixture
+  # has been calibrated they are privacy's: the same camera, not these LEDs.
+  cam.wb:               ['39,2,30', 'cam.wb']
+
+  # --- LED geometry -----------------------------------------------------
+  # Each variable names the key it takes its value from in the values file
+  # above. INITDATA writes them into their cells, so they are set before the
+  # first step runs and again after the re-init at TOP -- static for the whole
+  # session, with nothing in <Config> to set up.
+  #
+  # Eighteen indicators, 01 to 18. The coordinates in the values file are
+  # placeholders on a grid until Tools > Calibrate > LEDs 01-18 has been run
+  # on the fixture; the tails (window 10 px, 15 px floor and limit, crop 10,
+  # threshold 50) are privacy's, qualified on the same camera.
+
+  led.u0.01.cont:       ['0,0,30', 'led.u0.01.cont']        # INTENSITY_01/COLOR_01
+  led.u0.01.leds:       ['0,1,30', 'led.u0.01.leds']
+  led.u0.02.cont:       ['1,0,30', 'led.u0.02.cont']        # INTENSITY_02/COLOR_02
+  led.u0.02.leds:       ['1,1,30', 'led.u0.02.leds']
+  led.u0.03.cont:       ['2,0,30', 'led.u0.03.cont']        # INTENSITY_03/COLOR_03
+  led.u0.03.leds:       ['2,1,30', 'led.u0.03.leds']
+  led.u0.04.cont:       ['3,0,30', 'led.u0.04.cont']        # INTENSITY_04/COLOR_04
+  led.u0.04.leds:       ['3,1,30', 'led.u0.04.leds']
+  led.u0.05.cont:       ['4,0,30', 'led.u0.05.cont']        # INTENSITY_05/COLOR_05
+  led.u0.05.leds:       ['4,1,30', 'led.u0.05.leds']
+  led.u0.06.cont:       ['5,0,30', 'led.u0.06.cont']        # INTENSITY_06/COLOR_06
+  led.u0.06.leds:       ['5,1,30', 'led.u0.06.leds']
+  led.u0.07.cont:       ['6,0,30', 'led.u0.07.cont']        # INTENSITY_07/COLOR_07
+  led.u0.07.leds:       ['6,1,30', 'led.u0.07.leds']
+  led.u0.08.cont:       ['7,0,30', 'led.u0.08.cont']        # INTENSITY_08/COLOR_08
+  led.u0.08.leds:       ['7,1,30', 'led.u0.08.leds']
+  led.u0.09.cont:       ['8,0,30', 'led.u0.09.cont']        # INTENSITY_09/COLOR_09
+  led.u0.09.leds:       ['8,1,30', 'led.u0.09.leds']
+  led.u0.10.cont:       ['9,0,30', 'led.u0.10.cont']        # INTENSITY_10/COLOR_10
+  led.u0.10.leds:       ['9,1,30', 'led.u0.10.leds']
+  led.u0.11.cont:       ['10,0,30', 'led.u0.11.cont']       # INTENSITY_11/COLOR_11
+  led.u0.11.leds:       ['10,1,30', 'led.u0.11.leds']
+  led.u0.12.cont:       ['11,0,30', 'led.u0.12.cont']       # INTENSITY_12/COLOR_12
+  led.u0.12.leds:       ['11,1,30', 'led.u0.12.leds']
+  led.u0.13.cont:       ['12,0,30', 'led.u0.13.cont']       # INTENSITY_13/COLOR_13
+  led.u0.13.leds:       ['12,1,30', 'led.u0.13.leds']
+  led.u0.14.cont:       ['13,0,30', 'led.u0.14.cont']       # INTENSITY_14/COLOR_14
+  led.u0.14.leds:       ['13,1,30', 'led.u0.14.leds']
+  led.u0.15.cont:       ['14,0,30', 'led.u0.15.cont']       # INTENSITY_15/COLOR_15
+  led.u0.15.leds:       ['14,1,30', 'led.u0.15.leds']
+  led.u0.16.cont:       ['15,0,30', 'led.u0.16.cont']       # INTENSITY_16/COLOR_16
+  led.u0.16.leds:       ['15,1,30', 'led.u0.16.leds']
+  led.u0.17.cont:       ['16,0,30', 'led.u0.17.cont']       # INTENSITY_17/COLOR_17
+  led.u0.17.leds:       ['16,1,30', 'led.u0.17.leds']
+  led.u0.18.cont:       ['17,0,30', 'led.u0.18.cont']       # INTENSITY_18/COLOR_18
+  led.u0.18.leds:       ['17,1,30', 'led.u0.18.leds']
+
+  # --- LED results ------------------------------------------------------
+  # Where each optical check writes its value / verdict / test-id triple. The
+  # verb derives the other two cells by incrementing the column, so these name
+  # the first of the three. One frame, read twice: lines 0-17 are the contour
+  # pass over the thresholded image, 20-37 the colour pass over the same frame.
+
+  res.u0.on.intensity_01:       '0,0,1'
+  res.u0.on.intensity_02:       '1,0,1'
+  res.u0.on.intensity_03:       '2,0,1'
+  res.u0.on.intensity_04:       '3,0,1'
+  res.u0.on.intensity_05:       '4,0,1'
+  res.u0.on.intensity_06:       '5,0,1'
+  res.u0.on.intensity_07:       '6,0,1'
+  res.u0.on.intensity_08:       '7,0,1'
+  res.u0.on.intensity_09:       '8,0,1'
+  res.u0.on.intensity_10:       '9,0,1'
+  res.u0.on.intensity_11:       '10,0,1'
+  res.u0.on.intensity_12:       '11,0,1'
+  res.u0.on.intensity_13:       '12,0,1'
+  res.u0.on.intensity_14:       '13,0,1'
+  res.u0.on.intensity_15:       '14,0,1'
+  res.u0.on.intensity_16:       '15,0,1'
+  res.u0.on.intensity_17:       '16,0,1'
+  res.u0.on.intensity_18:       '17,0,1'
+
+  res.u0.color.color_01:        '20,0,1'
+  res.u0.color.color_02:        '21,0,1'
+  res.u0.color.color_03:        '22,0,1'
+  res.u0.color.color_04:        '23,0,1'
+  res.u0.color.color_05:        '24,0,1'
+  res.u0.color.color_06:        '25,0,1'
+  res.u0.color.color_07:        '26,0,1'
+  res.u0.color.color_08:        '27,0,1'
+  res.u0.color.color_09:        '28,0,1'
+  res.u0.color.color_10:        '29,0,1'
+  res.u0.color.color_11:        '30,0,1'
+  res.u0.color.color_12:        '31,0,1'
+  res.u0.color.color_13:        '32,0,1'
+  res.u0.color.color_14:        '33,0,1'
+  res.u0.color.color_15:        '34,0,1'
+  res.u0.color.color_16:        '35,0,1'
+  res.u0.color.color_17:        '36,0,1'
+  res.u0.color.color_18:        '37,0,1'
+
+  # --- voltages ---------------------------------------------------------
+  # One line per M300 channel: VOLT_01 is channel 101, VOLT_32 is channel 132.
+
+  uut0.v01.value:       '0,0,2'
+  uut0.v01.result:      '0,1,2'
+  uut0.v01.id:          '0,2,2'
+  uut0.v02.value:       '1,0,2'
+  uut0.v02.result:      '1,1,2'
+  uut0.v02.id:          '1,2,2'
+  uut0.v03.value:       '2,0,2'
+  uut0.v03.result:      '2,1,2'
+  uut0.v03.id:          '2,2,2'
+  uut0.v04.value:       '3,0,2'
+  uut0.v04.result:      '3,1,2'
+  uut0.v04.id:          '3,2,2'
+  uut0.v05.value:       '4,0,2'
+  uut0.v05.result:      '4,1,2'
+  uut0.v05.id:          '4,2,2'
+  uut0.v06.value:       '5,0,2'
+  uut0.v06.result:      '5,1,2'
+  uut0.v06.id:          '5,2,2'
+  uut0.v07.value:       '6,0,2'
+  uut0.v07.result:      '6,1,2'
+  uut0.v07.id:          '6,2,2'
+  uut0.v08.value:       '7,0,2'
+  uut0.v08.result:      '7,1,2'
+  uut0.v08.id:          '7,2,2'
+  uut0.v09.value:       '8,0,2'
+  uut0.v09.result:      '8,1,2'
+  uut0.v09.id:          '8,2,2'
+  uut0.v10.value:       '9,0,2'
+  uut0.v10.result:      '9,1,2'
+  uut0.v10.id:          '9,2,2'
+  uut0.v11.value:       '10,0,2'
+  uut0.v11.result:      '10,1,2'
+  uut0.v11.id:          '10,2,2'
+  uut0.v12.value:       '11,0,2'
+  uut0.v12.result:      '11,1,2'
+  uut0.v12.id:          '11,2,2'
+  uut0.v13.value:       '12,0,2'
+  uut0.v13.result:      '12,1,2'
+  uut0.v13.id:          '12,2,2'
+  uut0.v14.value:       '13,0,2'
+  uut0.v14.result:      '13,1,2'
+  uut0.v14.id:          '13,2,2'
+  uut0.v15.value:       '14,0,2'
+  uut0.v15.result:      '14,1,2'
+  uut0.v15.id:          '14,2,2'
+  uut0.v16.value:       '15,0,2'
+  uut0.v16.result:      '15,1,2'
+  uut0.v16.id:          '15,2,2'
+  uut0.v17.value:       '16,0,2'
+  uut0.v17.result:      '16,1,2'
+  uut0.v17.id:          '16,2,2'
+  uut0.v18.value:       '17,0,2'
+  uut0.v18.result:      '17,1,2'
+  uut0.v18.id:          '17,2,2'
+  uut0.v19.value:       '18,0,2'
+  uut0.v19.result:      '18,1,2'
+  uut0.v19.id:          '18,2,2'
+  uut0.v20.value:       '19,0,2'
+  uut0.v20.result:      '19,1,2'
+  uut0.v20.id:          '19,2,2'
+  uut0.v21.value:       '20,0,2'
+  uut0.v21.result:      '20,1,2'
+  uut0.v21.id:          '20,2,2'
+  uut0.v22.value:       '21,0,2'
+  uut0.v22.result:      '21,1,2'
+  uut0.v22.id:          '21,2,2'
+  uut0.v23.value:       '22,0,2'
+  uut0.v23.result:      '22,1,2'
+  uut0.v23.id:          '22,2,2'
+  uut0.v24.value:       '23,0,2'
+  uut0.v24.result:      '23,1,2'
+  uut0.v24.id:          '23,2,2'
+  uut0.v25.value:       '24,0,2'
+  uut0.v25.result:      '24,1,2'
+  uut0.v25.id:          '24,2,2'
+  uut0.v26.value:       '25,0,2'
+  uut0.v26.result:      '25,1,2'
+  uut0.v26.id:          '25,2,2'
+  uut0.v27.value:       '26,0,2'
+  uut0.v27.result:      '26,1,2'
+  uut0.v27.id:          '26,2,2'
+  uut0.v28.value:       '27,0,2'
+  uut0.v28.result:      '27,1,2'
+  uut0.v28.id:          '27,2,2'
+  uut0.v29.value:       '28,0,2'
+  uut0.v29.result:      '28,1,2'
+  uut0.v29.id:          '28,2,2'
+  uut0.v30.value:       '29,0,2'
+  uut0.v30.result:      '29,1,2'
+  uut0.v30.id:          '29,2,2'
+  uut0.v31.value:       '30,0,2'
+  uut0.v31.result:      '30,1,2'
+  uut0.v31.id:          '30,2,2'
+  uut0.v32.value:       '31,0,2'
+  uut0.v32.result:      '31,1,2'
+  uut0.v32.id:          '31,2,2'
+
+
+config:
+  - [TestData, initAlive, '1', '', '', '', '', '', '', gray]
+  - [TestData, updateLabels, '', '', '', '', '', '', '', gray]
+  - [Serial, FINDPORT, '115200,1', '066FFF3833554B3043165023 LOCATION=1-1:x.2', CONTROL, '', '', '', '', gray]
+  - [Serial, OPEN, CONTROL, '', '', '', '', '', '', gray]
+  - [VISA, OPENALL, '10000', '1', '', '', '', '', '', gray]
+  # A known state for the data logger: every relay open, and readings back as
+  # bare numbers -- a unit after the value would not parse. SYST:PRES rather
+  # than *RST, because a cell that starts with * is a data reference.
+  - [VISA, WRITE, M300, 'SYST:PRES', '', '', '', '', '', gray]
+  - [VISA, WRITE, M300, 'FORM:READ:UNIT OFF', '', '', '', '', '', gray]
+  - [Camera, OPENALL, '', '', '', '', '', '', '', gray]
+  - [Camera, SETPROPS, UB101652, '4,1296,972', '0,0', '0,120', '0,100,0,0', '', '', gray]
+  - [Camera, SETWB, UB101652, '*cam.wb', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Place, '0.00', '0.00', '1.0', '1.0', '', '', gray]
+  - [UI, GRID1_CONFIG, Add_Columns, 'Test ID,Device,Min,Max,Result', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Column, 'Test ID,100,0', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Column, 'Device,50,0', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Column, 'Min,120,0', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Column, 'Max,120,0', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Column, 'Result,140,0', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Heading, 'Test ID,Test ID', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Heading, 'Device,Device', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Heading, 'Min,Min', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Heading, 'Max,Max', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Edit_Heading, 'Result,Result', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Tag_Config, 'PASS,#62AF75', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Tag_Config, 'FAIL,#810D0D', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Tag_Config, 'RETRY,#E5AE59', '', '', '', '', '', gray]
+  - [UI, GRID1_CONFIG, Tag_Config, 'IRR,#130089', '', '', '', '', '', gray]
+
+exec:
+
+  # ----------------------------------------------------------------------
+  # TOP  --  Start
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, TOP, Start, '', '#689ed7', '', '', '', yellow]
+  - [UI, GRID1, Clear, '', '', '', '', UI_EX, '', Clear GRID1]
+  - []
+  - [UI, LBOX, Clear, '', '', '', '', UI_EX, '', Clear LISTBOX]
+  - [UI, BCODE1, Clear, '', '', '', '', UI_EX, '', Clear BCODE1]
+  - [UI, RESETPBARCOLOR, '', '', '', '', '', UI_EX, '', Reset Pbar color]
+  - []
+  - [TestData, STARTALIVE, '', '', '', '', '', '', '', Restart Alive]
+  - [TestData, INITDATA, '40', '3', '32', '', '', '', '', Initialize Data Array]
+  - []
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', VISA_EX, '', Select CH1]
+  - [VISA, WRITE, DP2A243200206, VOLT 0V, '', '', '', VISA_EX, '', 'Set Output @ 0VDC']
+  - [VISA, WRITE, DP2A243200206, CURR 0A, '', '', '', VISA_EX, '', 'Set max current Output @ 0A']
+  - [VISA, WRITE, DP2A243200206, OUTP OFF, '', '', '', VISA_EX, '', Set Output OFF]
+  - []
+  - [Serial, EXCHANGELINE_LVS, CONTROL, r/n, Outputs Reset, '5', '', SERIAL_EX, '', Reset control board]
+  - []
+  - [TestData, LOG_FLAG, 'OFF', '', '', '', '', '', '', Quiet the poll loop]
+  - []
+
+  # ----------------------------------------------------------------------
+  # DETECTION  --  Insert PCBA
+  #
+  # The control board answers "d" with its IO pins as one hex number. Pin 1
+  # (bit 0) is a board on position 1; pin 5 (bit 4, 16) is start. So a board
+  # in with start given reads "11" -- which, read decimal-first as JL does on
+  # its own, is eleven: below 16, no start, and the fixture waits for ever.
+  # HEX2DEC turns it into 17 before anything compares it.
+  #
+  # Pins 2-4 are not looked at. VALIDATE_DET only reads as many bits as
+  # initAlive declares units, and that is one.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, DETECTION, Insert PCBA, '', '', '', '', '', yellow]
+  - [Serial, EXCHANGELINE_LT_LV0, CONTROL, d/n, '', '', det.reply, SERIAL_EX]
+  - [Flow, HEX2DEC, '*det.reply', det.insert, '', '', '', SERIAL_EX, '', The board answers in hex]
+  - [Flow, DELAY, '0.1', '', '', '', '', FLOW_EX]
+  - [Flow, JL, DETECTION, '*det.insert', '16', '', '', SERIAL_EX, '', 'Pin 5 low: no start yet']
+  - []
+  - [Cargo, VALIDATE_DET, '*det.insert', '', '', '', '', BANANAS, '', 'Pin 1 low: no board, UUT 0 killed']
+  - []
+
+  # ----------------------------------------------------------------------
+  # START  --  Test started
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, START, Test started, '', '', '', '', '', yellow]
+  - [TestData, LOG_FLAG, 'ON']
+  - [Flow, RESET_TIMER]
+  - [Flow, ENABLE_TIMER]
+  - [Flow, START_TIME, run.started]
+  - []
+  - [TestData, SETDATACODES, run.datecode, run.timecode, '', '', '', '', '', Set Datacodes]
+  - []
+  - [Flow, STOREF, 'C:\Users\Admin.ONTPC12\Desktop\Logs\1168ESG\;*run.datecode', path.day, '', '', '', FLOW_EX, '', Save PATH0]
+  - [Flow, STOREF, 'C:\Users\Admin.ONTPC12\Desktop\Logs\1168ESG\%0\%1;*run.datecode;*run.timecode', path.run, '', '', '', FLOW_EX, '', Save PATH1]
+  - [Flow, STOREF, '%0\Captures;*path.run', path.captures, '', '', '', FLOW_EX, '', Save PATH2]
+  - [Flow, STOREF, '%0\Binary_Captures;*path.run', path.binary, '', '', '', FLOW_EX, '', Save PATH3]
+  - [Flow, CREATEDIR, '*path.day', '', '', '', '', FLOW_EX]
+  - [Flow, CREATEDIR, '*path.run', '', '', '', '', FLOW_EX]
+  - [Flow, CREATEDIR, '*path.captures', '', '', '', '', FLOW_EX]
+  - [Flow, CREATEDIR, '*path.binary', '', '', '', '', FLOW_EX]
+  - []
+
+  # ----------------------------------------------------------------------
+  # POWER  --  CH1, 13.5 V, 2 A limit
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, POWER, Powering unit, '', '', '', '', '', yellow]
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', VISA_EX, '0', Select CH1]
+  - [VISA, WRITE, DP2A243200206, VOLT 13.5V, '', '', '', VISA_EX, '0', 'Set Output @ 13.5VDC']
+  - [VISA, WRITE, DP2A243200206, CURR 2A, '', '', '', VISA_EX, '0', 'Set max current Output @ 2A']
+  - [VISA, WRITE, DP2A243200206, OUTP ON, '', '', '', VISA_EX, '0', Set Output ON]
+  - [Flow, DELAY, '1.5', '', '', '', '', FLOW_EX, '0', Let the board settle]
+  - []
+
+  # ----------------------------------------------------------------------
+  # CURRENT  --  supply current, CH1
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, CURRENT, Current On, '', '', '', '', '', yellow]
+  - [VISA, MEASURE, DP2A243200206, 'MEAS:CURR? CH1', '', uut0.i_on.value, '', VISA_EX, '0', Measure current On]
+  - [Flow, EVAFLOAT, '0,2', '*uut0.i_on.value', 'uut0.i_on.value;uut0.i_on.result;uut0.i_on.id', min, '0,CURRON', FLOW_EX, '0', Evaluate current On]
+  - []
+
+  # ----------------------------------------------------------------------
+  # VOLTAGES  --  32 test points on the M300
+  #
+  # The MC3132 sits in slot 1: VOLT_01 is channel 101, VOLT_32 is channel
+  # 132. AUTO,DEF is autorange at the default resolution (1 PLC). "M300" is
+  # found by its *IDN? model when OPENALL opens the bus, so this works with
+  # whichever unit is fitted; with two of them, name one by its serial.
+  #
+  # All 32 are read before any is judged, so DATA.txt carries every voltage
+  # even on a board that fails the first. The limits are placeholders, -1 to
+  # 15 V -- anything a 13.5 V board can produce. Each channel needs its own.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, VOLTAGES, Voltages, '', '', '', '', '', yellow]
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@101)', '', uut0.v01.value, '', VISA_EX, '0', 'VOLT_01 -- M300 ch 101']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@102)', '', uut0.v02.value, '', VISA_EX, '0', 'VOLT_02 -- M300 ch 102']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@103)', '', uut0.v03.value, '', VISA_EX, '0', 'VOLT_03 -- M300 ch 103']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@104)', '', uut0.v04.value, '', VISA_EX, '0', 'VOLT_04 -- M300 ch 104']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@105)', '', uut0.v05.value, '', VISA_EX, '0', 'VOLT_05 -- M300 ch 105']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@106)', '', uut0.v06.value, '', VISA_EX, '0', 'VOLT_06 -- M300 ch 106']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@107)', '', uut0.v07.value, '', VISA_EX, '0', 'VOLT_07 -- M300 ch 107']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@108)', '', uut0.v08.value, '', VISA_EX, '0', 'VOLT_08 -- M300 ch 108']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@109)', '', uut0.v09.value, '', VISA_EX, '0', 'VOLT_09 -- M300 ch 109']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@110)', '', uut0.v10.value, '', VISA_EX, '0', 'VOLT_10 -- M300 ch 110']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@111)', '', uut0.v11.value, '', VISA_EX, '0', 'VOLT_11 -- M300 ch 111']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@112)', '', uut0.v12.value, '', VISA_EX, '0', 'VOLT_12 -- M300 ch 112']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@113)', '', uut0.v13.value, '', VISA_EX, '0', 'VOLT_13 -- M300 ch 113']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@114)', '', uut0.v14.value, '', VISA_EX, '0', 'VOLT_14 -- M300 ch 114']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@115)', '', uut0.v15.value, '', VISA_EX, '0', 'VOLT_15 -- M300 ch 115']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@116)', '', uut0.v16.value, '', VISA_EX, '0', 'VOLT_16 -- M300 ch 116']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@117)', '', uut0.v17.value, '', VISA_EX, '0', 'VOLT_17 -- M300 ch 117']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@118)', '', uut0.v18.value, '', VISA_EX, '0', 'VOLT_18 -- M300 ch 118']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@119)', '', uut0.v19.value, '', VISA_EX, '0', 'VOLT_19 -- M300 ch 119']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@120)', '', uut0.v20.value, '', VISA_EX, '0', 'VOLT_20 -- M300 ch 120']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@121)', '', uut0.v21.value, '', VISA_EX, '0', 'VOLT_21 -- M300 ch 121']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@122)', '', uut0.v22.value, '', VISA_EX, '0', 'VOLT_22 -- M300 ch 122']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@123)', '', uut0.v23.value, '', VISA_EX, '0', 'VOLT_23 -- M300 ch 123']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@124)', '', uut0.v24.value, '', VISA_EX, '0', 'VOLT_24 -- M300 ch 124']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@125)', '', uut0.v25.value, '', VISA_EX, '0', 'VOLT_25 -- M300 ch 125']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@126)', '', uut0.v26.value, '', VISA_EX, '0', 'VOLT_26 -- M300 ch 126']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@127)', '', uut0.v27.value, '', VISA_EX, '0', 'VOLT_27 -- M300 ch 127']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@128)', '', uut0.v28.value, '', VISA_EX, '0', 'VOLT_28 -- M300 ch 128']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@129)', '', uut0.v29.value, '', VISA_EX, '0', 'VOLT_29 -- M300 ch 129']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@130)', '', uut0.v30.value, '', VISA_EX, '0', 'VOLT_30 -- M300 ch 130']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@131)', '', uut0.v31.value, '', VISA_EX, '0', 'VOLT_31 -- M300 ch 131']
+  - [VISA, MEASURE, M300, 'MEAS:VOLT:DC? AUTO,DEF,(@132)', '', uut0.v32.value, '', VISA_EX, '0', 'VOLT_32 -- M300 ch 132']
+  - []
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v01.value', 'uut0.v01.value;uut0.v01.result;uut0.v01.id', min, '0,VOLT_01', FLOW_EX, '0', Evaluate VOLT_01]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v02.value', 'uut0.v02.value;uut0.v02.result;uut0.v02.id', min, '0,VOLT_02', FLOW_EX, '0', Evaluate VOLT_02]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v03.value', 'uut0.v03.value;uut0.v03.result;uut0.v03.id', min, '0,VOLT_03', FLOW_EX, '0', Evaluate VOLT_03]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v04.value', 'uut0.v04.value;uut0.v04.result;uut0.v04.id', min, '0,VOLT_04', FLOW_EX, '0', Evaluate VOLT_04]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v05.value', 'uut0.v05.value;uut0.v05.result;uut0.v05.id', min, '0,VOLT_05', FLOW_EX, '0', Evaluate VOLT_05]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v06.value', 'uut0.v06.value;uut0.v06.result;uut0.v06.id', min, '0,VOLT_06', FLOW_EX, '0', Evaluate VOLT_06]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v07.value', 'uut0.v07.value;uut0.v07.result;uut0.v07.id', min, '0,VOLT_07', FLOW_EX, '0', Evaluate VOLT_07]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v08.value', 'uut0.v08.value;uut0.v08.result;uut0.v08.id', min, '0,VOLT_08', FLOW_EX, '0', Evaluate VOLT_08]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v09.value', 'uut0.v09.value;uut0.v09.result;uut0.v09.id', min, '0,VOLT_09', FLOW_EX, '0', Evaluate VOLT_09]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v10.value', 'uut0.v10.value;uut0.v10.result;uut0.v10.id', min, '0,VOLT_10', FLOW_EX, '0', Evaluate VOLT_10]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v11.value', 'uut0.v11.value;uut0.v11.result;uut0.v11.id', min, '0,VOLT_11', FLOW_EX, '0', Evaluate VOLT_11]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v12.value', 'uut0.v12.value;uut0.v12.result;uut0.v12.id', min, '0,VOLT_12', FLOW_EX, '0', Evaluate VOLT_12]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v13.value', 'uut0.v13.value;uut0.v13.result;uut0.v13.id', min, '0,VOLT_13', FLOW_EX, '0', Evaluate VOLT_13]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v14.value', 'uut0.v14.value;uut0.v14.result;uut0.v14.id', min, '0,VOLT_14', FLOW_EX, '0', Evaluate VOLT_14]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v15.value', 'uut0.v15.value;uut0.v15.result;uut0.v15.id', min, '0,VOLT_15', FLOW_EX, '0', Evaluate VOLT_15]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v16.value', 'uut0.v16.value;uut0.v16.result;uut0.v16.id', min, '0,VOLT_16', FLOW_EX, '0', Evaluate VOLT_16]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v17.value', 'uut0.v17.value;uut0.v17.result;uut0.v17.id', min, '0,VOLT_17', FLOW_EX, '0', Evaluate VOLT_17]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v18.value', 'uut0.v18.value;uut0.v18.result;uut0.v18.id', min, '0,VOLT_18', FLOW_EX, '0', Evaluate VOLT_18]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v19.value', 'uut0.v19.value;uut0.v19.result;uut0.v19.id', min, '0,VOLT_19', FLOW_EX, '0', Evaluate VOLT_19]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v20.value', 'uut0.v20.value;uut0.v20.result;uut0.v20.id', min, '0,VOLT_20', FLOW_EX, '0', Evaluate VOLT_20]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v21.value', 'uut0.v21.value;uut0.v21.result;uut0.v21.id', min, '0,VOLT_21', FLOW_EX, '0', Evaluate VOLT_21]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v22.value', 'uut0.v22.value;uut0.v22.result;uut0.v22.id', min, '0,VOLT_22', FLOW_EX, '0', Evaluate VOLT_22]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v23.value', 'uut0.v23.value;uut0.v23.result;uut0.v23.id', min, '0,VOLT_23', FLOW_EX, '0', Evaluate VOLT_23]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v24.value', 'uut0.v24.value;uut0.v24.result;uut0.v24.id', min, '0,VOLT_24', FLOW_EX, '0', Evaluate VOLT_24]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v25.value', 'uut0.v25.value;uut0.v25.result;uut0.v25.id', min, '0,VOLT_25', FLOW_EX, '0', Evaluate VOLT_25]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v26.value', 'uut0.v26.value;uut0.v26.result;uut0.v26.id', min, '0,VOLT_26', FLOW_EX, '0', Evaluate VOLT_26]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v27.value', 'uut0.v27.value;uut0.v27.result;uut0.v27.id', min, '0,VOLT_27', FLOW_EX, '0', Evaluate VOLT_27]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v28.value', 'uut0.v28.value;uut0.v28.result;uut0.v28.id', min, '0,VOLT_28', FLOW_EX, '0', Evaluate VOLT_28]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v29.value', 'uut0.v29.value;uut0.v29.result;uut0.v29.id', min, '0,VOLT_29', FLOW_EX, '0', Evaluate VOLT_29]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v30.value', 'uut0.v30.value;uut0.v30.result;uut0.v30.id', min, '0,VOLT_30', FLOW_EX, '0', Evaluate VOLT_30]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v31.value', 'uut0.v31.value;uut0.v31.result;uut0.v31.id', min, '0,VOLT_31', FLOW_EX, '0', Evaluate VOLT_31]
+  - [Flow, EVAFLOAT, '-1,15', '*uut0.v32.value', 'uut0.v32.value;uut0.v32.result;uut0.v32.id', min, '0,VOLT_32', FLOW_EX, '0', Evaluate VOLT_32]
+  - []
+
+  # ----------------------------------------------------------------------
+  # LEDS  --  18 indicators, one frame
+  #
+  # Exposure 120 and threshold 180, as privacy -- and as the calibration
+  # captures, so what was taught is what is read. The colour target is
+  # privacy's white until this board's own is known: EVALLEDS logs the
+  # dominant BGR of every indicator, which is the number to put here.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, LEDS, LEDs On, '', '', '', '', '', yellow]
+  - [Flow, STOREF, '%0\UUT_ON.jpg;*path.captures', img.on.color, '', '', '', FLOW_EX, '0', Create Directory to save image]
+  - [Flow, STOREF, '%0\UUT_ON.jpg;*path.binary', img.on.binary, '', '', '', FLOW_EX, '0', Create Directory to save image]
+  - [Camera, CAPTURE, UB101652, '*img.on.color', '', '', '', CAM_EX, '0']
+  - [Flow, DELAY, '0.1', '', '', '', '', FLOW_EX, '0']
+  - []
+  - [ImageProcess, BGR2CONT, '', '*img.on.color', img.on.contours, '*img.on.binary', '180', IMPRO_EX, '0', Extract Contours from image]
+  - []
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.01.cont', 'res.u0.on.intensity_01', min, '0,INTENSITY_01', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.02.cont', 'res.u0.on.intensity_02', min, '0,INTENSITY_02', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.03.cont', 'res.u0.on.intensity_03', min, '0,INTENSITY_03', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.04.cont', 'res.u0.on.intensity_04', min, '0,INTENSITY_04', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.05.cont', 'res.u0.on.intensity_05', min, '0,INTENSITY_05', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.06.cont', 'res.u0.on.intensity_06', min, '0,INTENSITY_06', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.07.cont', 'res.u0.on.intensity_07', min, '0,INTENSITY_07', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.08.cont', 'res.u0.on.intensity_08', min, '0,INTENSITY_08', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.09.cont', 'res.u0.on.intensity_09', min, '0,INTENSITY_09', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.10.cont', 'res.u0.on.intensity_10', min, '0,INTENSITY_10', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.11.cont', 'res.u0.on.intensity_11', min, '0,INTENSITY_11', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.12.cont', 'res.u0.on.intensity_12', min, '0,INTENSITY_12', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.13.cont', 'res.u0.on.intensity_13', min, '0,INTENSITY_13', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.14.cont', 'res.u0.on.intensity_14', min, '0,INTENSITY_14', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.15.cont', 'res.u0.on.intensity_15', min, '0,INTENSITY_15', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.16.cont', 'res.u0.on.intensity_16', min, '0,INTENSITY_16', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.17.cont', 'res.u0.on.intensity_17', min, '0,INTENSITY_17', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - [ImageProcess, EVALCONT, '*img.on.contours', '*led.u0.18.cont', 'res.u0.on.intensity_18', min, '0,INTENSITY_18', IMPRO_EX, '0', Evaluate if any contour matches criteria]
+  - []
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.01.leds', 'res.u0.color.color_01', '194,220,250', '0,COLOR_01,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.02.leds', 'res.u0.color.color_02', '194,220,250', '0,COLOR_02,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.03.leds', 'res.u0.color.color_03', '194,220,250', '0,COLOR_03,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.04.leds', 'res.u0.color.color_04', '194,220,250', '0,COLOR_04,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.05.leds', 'res.u0.color.color_05', '194,220,250', '0,COLOR_05,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.06.leds', 'res.u0.color.color_06', '194,220,250', '0,COLOR_06,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.07.leds', 'res.u0.color.color_07', '194,220,250', '0,COLOR_07,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.08.leds', 'res.u0.color.color_08', '194,220,250', '0,COLOR_08,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.09.leds', 'res.u0.color.color_09', '194,220,250', '0,COLOR_09,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.10.leds', 'res.u0.color.color_10', '194,220,250', '0,COLOR_10,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.11.leds', 'res.u0.color.color_11', '194,220,250', '0,COLOR_11,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.12.leds', 'res.u0.color.color_12', '194,220,250', '0,COLOR_12,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.13.leds', 'res.u0.color.color_13', '194,220,250', '0,COLOR_13,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.14.leds', 'res.u0.color.color_14', '194,220,250', '0,COLOR_14,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.15.leds', 'res.u0.color.color_15', '194,220,250', '0,COLOR_15,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.16.leds', 'res.u0.color.color_16', '194,220,250', '0,COLOR_16,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.17.leds', 'res.u0.color.color_17', '194,220,250', '0,COLOR_17,min', IMPRO_EX, '0']
+  - [ImageProcess, EVALLEDS, '*img.on.color', '*led.u0.18.leds', 'res.u0.color.color_18', '194,220,250', '0,COLOR_18,min', IMPRO_EX, '0']
+  - []
+
+  # ----------------------------------------------------------------------
+  # VALIDATE
+  #
+  # 69 points: 1 current, 32 voltages, 18 intensity and 18 colour. Fewer is
+  # a FAIL even with nothing failed -- a step that did not run has not
+  # passed. Change the count when the plan changes.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, VALIDATE, VALIDATE, '', '', '', FLOW_EX, '', yellow]
+  - [Cargo, VALIDATE, '69']
+  - []
+
+  # ----------------------------------------------------------------------
+  # SHUTDOWN_ALL
+  #
+  # These route to STD_EX rather than back to their own handlers: a supply
+  # that has gone away must end the run, not loop through its own shutdown.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, SHUTDOWN_ALL, '', '', '', '', FLOW_EX, '', yellow]
+  - []
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1']
+  - [VISA, WRITE, DP2A243200206, VOLT 0V]
+  - [VISA, WRITE, DP2A243200206, CURR 0A]
+  - [VISA, WRITE, DP2A243200206, OUTP OFF]
+  - []
+  - [Serial, EXCHANGELINE_LVS, CONTROL, r/n, Outputs Reset, '5']
+  - []
+
+  # ----------------------------------------------------------------------
+  # SAVE
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, SAVE, '', '', '', '', FLOW_EX, '', yellow]
+  - [Flow, STOREF, '%0\LOG.txt;*path.run', path.log, '', '', '', FLOW_EX]
+  - [Flow, STOREF, '%0\DATA.txt;*path.run', path.data, '', '', '', FLOW_EX]
+  - [TestData, SAVELOG, '*path.log']
+  - [TestData, SAVEDATA, '*path.data']
+  - []
+
+  # ----------------------------------------------------------------------
+  # END
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, END, '', '', '', '', FLOW_EX]
+  - [Flow, DISABLE_TIMER]
+  - []
+  - [TestData, LOG_FLAG, 'OFF']
+
+  # ----------------------------------------------------------------------
+  # REMOVE  --  wait for start to be released
+  #
+  # Reached by falling through from END. Start may be a level -- a lid or a
+  # clamp -- and going straight back to DETECTION would test the same board
+  # again at once. The reply is hex here too: "11" is start still held.
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, REMOVE, '', '', '', '', FLOW_EX, '', yellow]
+  - [Serial, EXCHANGELINE_LT_LV0, CONTROL, d/n, '', '', det.reply, SERIAL_EX]
+  - [Flow, HEX2DEC, '*det.reply', det.remove, '', '', '', SERIAL_EX]
+  - [Flow, JL, TOP, '*det.remove', '16', '', '', FLOW_EX]
+  - [Flow, DELAY, '0.1', '', '', '', '', FLOW_EX]
+  - [Flow, J, REMOVE]
+
+ehandling:
+
+  # ----------------------------------------------------------------------
+  # FLOW_EX  --  FLOW EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, FLOW_EX, FLOW EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # SERIAL_EX  --  SERIAL EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, SERIAL_EX, SERIAL EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # VISA_EX  --  VISA EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, VISA_EX, VISA EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # UI_EX  --  UI EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, UI_EX, UI EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # IMPRO_EX  --  IMPRO EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, IMPRO_EX, IMPRO EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # CAM_EX  --  CAMERA EXCEPTION
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, CAM_EX, CAMERA EXCEPTION, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # BANANAS  --  BANANAS
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, BANANAS, BANANAS, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, SHUTDOWN_ALL, '', '', '', '', '', '', red]
+  - ['', '', '', '', '', '', '', '', '', red]
+
+  # ----------------------------------------------------------------------
+  # STD_EX  --  System FAIL
+  # ----------------------------------------------------------------------
+  - [Flow, LABEL, STD_EX, System FAIL, '', '#FF1A1A', '', '', '', red]
+  - [Flow, J, DROP, '', '', '', '', '', '', red]
+
+  # Terminal label: STD_EX jumps here to abandon the run.
+  - [Flow, LABEL, DROP]
+
+# Runs on pass, fail, stop or crash -- a stopped session never leaves the
+# board powered.
+teardown:
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', '', '', 'select channel 1']
+  - [VISA, WRITE, DP2A243200206, 'OUTP OFF', '', '', '', '', '', 'de-energise CH1']
+  - [VISA, WRITE, DP2A243200206, 'VOLT 0', '', '', '', '', '', 'zero the setpoint']
+  - [Serial, EXCHANGELINE_LVS, CONTROL, r/n, Outputs Reset, '5', '', '', '', 'reset the control board outputs']

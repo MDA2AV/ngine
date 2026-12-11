@@ -1826,3 +1826,138 @@ def test_an_unmeasured_site_reads_as_unmeasured(app, tmp_path):
     tone = window.table.item(index, 0).foreground().color().name().lower()
     assert tone == window.palette_["pass"].lower()
     window.close()
+
+
+# --- 1168ESG: one board, 32 voltages on the M300, eighteen indicators ------
+
+ESG = "programs/1168ESG/1168ESG.yaml"
+PSU = "DP2A243200206"
+
+
+def test_1168esg_is_valid_as_shipped():
+    from ngwart.engine.loaders import load
+    from ngwart.engine.registry import REGISTRY
+    from ngwart.engine.validator import validate
+
+    report = validate(load(ESG), REGISTRY)
+    assert not report.errors and not report.warnings, \
+        "\n".join(str(d) for d in report)
+
+
+def test_1168esg_is_one_board_on_ch1():
+    """13.5 V with a 2 A limit, and the current judged 0-2 A for now."""
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    alive = next(r for r in esg.rows if r.verb == "initAlive")
+    assert alive.raw(2) == "1"
+    assert not [r.index for r in esg.rows if r.alive not in ("", "-", "0")]
+
+    writes = [r.raw(3) for r in esg.rows
+              if r.verb == "WRITE" and r.raw(2) == PSU]
+    assert "INST:NSEL 2" not in writes, "nothing on this fixture uses CH2"
+    assert "VOLT 13.5V" in writes and "CURR 2A" in writes
+
+    current = next(r for r in esg.rows
+                   if r.verb == "EVAFLOAT" and r.raw(6) == "0,CURRON")
+    assert current.raw(2) == "0,2"
+    assert any(r.verb == "MEASURE" and r.raw(3) == "MEAS:CURR? CH1"
+               for r in esg.rows)
+
+
+def test_1168esg_reads_32_channels_of_the_mc3132_in_order():
+    """VOLT_01 is channel 101, VOLT_32 is channel 132, every one judged."""
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    measures = [r for r in esg.rows if r.verb == "MEASURE" and r.raw(2) == "M300"]
+    assert [r.raw(3) for r in measures] == [
+        f"MEAS:VOLT:DC? AUTO,DEF,(@1{n:02d})" for n in range(1, 33)]
+    judged = {r.raw(6) for r in esg.rows if r.verb == "EVAFLOAT"}
+    assert {f"0,VOLT_{n:02d}" for n in range(1, 33)} <= judged
+    # Every reading lands where its judgement reads it.
+    for n, row in enumerate(measures, 1):
+        assert row.raw(5) == f"uut0.v{n:02d}.value"
+
+
+def test_1168esg_reads_the_control_board_as_hex():
+    """"11" -- a board on pin 1, start on pin 5 -- must never be read as eleven.
+
+    Every JL compares a cell HEX2DEC wrote, and so does VALIDATE_DET.
+    """
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    rows = [esg.rows[i] for i in esg.body("Exec")]
+    converted = set()
+    for row in rows:
+        if row.verb == "HEX2DEC":
+            converted.add(row.raw(3))
+        elif row.verb in ("JL", "VALIDATE_DET"):
+            cell = row.raw(3 if row.verb == "JL" else 2).lstrip("*")
+            assert cell in converted, f"row {row.index} reads {cell} unconverted"
+    assert {"det.insert", "det.remove"} <= converted
+
+
+def test_1168esg_checks_eighteen_indicators_in_one_frame():
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    assert len([r for r in esg.rows if r.verb == "CAPTURE"]) == 1
+    for verb, prefix in (("EVALCONT", "INTENSITY"), ("EVALLEDS", "COLOR")):
+        ids = [r.raw(6).split(",")[1] for r in esg.rows if r.verb == verb]
+        assert ids == [f"{prefix}_{n:02d}" for n in range(1, 19)]
+    for n in range(1, 19):
+        assert f"led.u0.{n:02d}.cont" in esg.var_sources
+        assert f"led.u0.{n:02d}.leds" in esg.var_sources
+
+
+def test_1168esg_validate_counts_every_point():
+    """VALIDATE fails a board short of its points; the count must be the plan."""
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    judged = [r for r in esg.rows
+              if r.verb in ("EVAFLOAT", "EVALCONT", "EVALLEDS")]
+    validate_row = next(r for r in esg.rows
+                        if r.module == "Cargo" and r.verb == "VALIDATE")
+    assert int(validate_row.raw(2)) == len(judged) == 69
+
+
+def test_1168esg_has_its_own_calibrations():
+    """And the floor the window lets you click is the one the test counts from."""
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    mine = cal.calibrations_for(CAL_DIR, esg)
+    assert {c.title for c in mine} == {
+        "LEDs 01-18", "White balance", "Camera position and focus"}
+
+    sites, notes = cal.sites_from_program(esg)
+    assert notes == [] and len(sites) == 18 and {s.uut for s in sites} == {0}
+    leds = next(c for c in mine if c.title == "LEDs 01-18")
+    assert len(leds.select(sites)) == 18
+    for key, value in esg.values_loaded.items():
+        if key.endswith(".cont"):
+            fields = value.split(",")
+            assert fields[3] == fields[5] == str(leds.min_area), key
+
+
+def test_1168esg_config_runs_to_the_end():
+    """The second station's control board, the M300 by model, the camera."""
+    from ngwart.engine import REGISTRY
+    from ngwart.engine.context import Context
+    from ngwart.engine.loaders import load
+
+    esg = load(ESG)
+    ctx = Context(esg, simulate=True)
+    for i in esg.body("Config"):
+        row = esg.rows[i]
+        if not row.module or not row.verb:
+            continue
+        module = esg.modules.get(row.module, row.module)
+        REGISTRY.require(module, row.verb).fn(ctx, row)
+
+    assert "CONTROL" in ctx.driver_state("serial")["ports"]
+    m300 = ctx.driver_state("visa")["instruments"]["M300"]
+    assert m300.history == ["SYST:PRES", "FORM:READ:UNIT OFF"]

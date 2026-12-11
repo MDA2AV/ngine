@@ -1,0 +1,90 @@
+meta:
+  name: 1168ESG_cal_leds
+  product: 1168ESG
+  revision: 1
+  # Read by the station: this program calibrates 1168ESG.yaml, and appears under
+  # Tools -> Calibrate with this title. Nothing has to be loaded first.
+  calibrates: programs/1168ESG/1168ESG.yaml
+  # Which sites this capture can teach: all eighteen, in one frame.
+  sites: 'led.u0.*'
+  # Smallest blob that can be clicked, in contour area. 15 rather than the
+  # shared 50, as on privacy and smoked: indicators on this camera threshold
+  # smaller than that. Safe only because the test follows: every led.u0.*.cont
+  # in 1168ESG-values.json carries the same 15 as its noise floor (6th field)
+  # and its pass limit (4th field). Lower this alone and you can teach a blob
+  # the test will never find.
+  min_area: 15
+  title: LEDs 01-18
+  notes: >
+    Calibrates all 18 indicators on the board.
+
+    Powers the board from CH1 at 13.5 V with a 2 A limit, waits 1.5 s as the test does, and takes one frame at exposure 120, threshold 180: the same settings 1168ESG.yaml uses for its capture, so these are the contours the test itself sees.
+
+modules:
+  Flow: FlowManager
+  UI: UIManager
+  Cargo: CargoManager
+  VISA: GlobalVISAManager
+  Camera: BaluffManager
+  Serial: WinSerialManager
+  ImageProcess: ImageProcessManager
+
+vars:
+  img.path:      '2,0,0'
+  img.color:     '0,0,0'
+  img.binary:    '0,1,0'
+  img.contours:  '0,2,0'
+
+config:
+  - ['TestData', 'initAlive', '1', '', '', '', '', '', '', 'gray']
+  - ['TestData', 'updateLabels', '', '', '', '', '', '', '', 'gray']
+  - ['VISA', 'OPENALL', '10000', '1', '', '', '', '', '', 'gray']
+  - ['Camera', 'OPENALL', '', '', '', '', '', '', '', 'gray']
+  - ['Camera', 'SETPROPS', 'UB101652', '4,1296,972', '0,0', '0,120', '0,100,0,0', '', '', 'gray']
+  - ['Camera', 'CALIBRATEWB', 'UB101652', '50000', '', '', '', '', '', 'gray']
+
+exec:
+  - [Flow, LABEL, START, 'LEDS 01-18', '', '#4C9AFF', '', '', '', yellow]
+  - [TestData, STARTALIVE]
+  - [TestData, INITDATA, '40', '3', '32']
+  - [Flow, CREATEDIR, 'debug/calibration', '', '', '', '', FLOW_EX]
+  - [Flow, STORE, 'debug/calibration/1168ESG_leds.jpg', '*img.path', '', '', '', FLOW_EX]
+  - [Flow, STORE, 'debug/calibration/1168ESG_leds_bin.jpg', '*img.binary', '', '', '', FLOW_EX]
+
+  # Power the board as the test does. No relay boards on this fixture: CH1
+  # feeds the board directly, and an indicator lights on power alone.
+  - [Flow, LABEL, POWER, 'POWERING', '', '#4C9AFF', '', '', '', yellow]
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', VISA_EX, '', 'Select CH1']
+  - [VISA, WRITE, DP2A243200206, 'VOLT 13.5V', '', '', '', VISA_EX, '', 'Set Output @ 13.5VDC']
+  - [VISA, WRITE, DP2A243200206, 'CURR 2A', '', '', '', VISA_EX, '', 'Set max current Output @ 2A']
+  - [VISA, WRITE, DP2A243200206, 'OUTP ON', '', '', '', VISA_EX]
+  - [Flow, DELAY, '1.5', '', '', '', '', FLOW_EX, '', 'let it settle, as the test does']
+
+  # --- the picture ------------------------------------------------------
+  - [Flow, LABEL, CAPTURE_FRAME, 'CAPTURING', '', '#4C9AFF', '', '', '', yellow]
+  - [Camera, SETEXPOSURE, UB101652, '120', '', '', '', CAM_EX]
+  - [Flow, DELAY, '0.3', '', '', '', '', FLOW_EX, '', 'let the sensor settle']
+  - [Camera, CAPTURE, UB101652, '*img.path', '*img.color', '', '', CAM_EX, '', 'save it, and keep it in memory']
+  - [Flow, DELAY, '0.1', '', '', '', '', FLOW_EX]
+  - [ImageProcess, BGR2CONT, '*img.color', '', img.contours, '*img.binary', '180', IMPRO_EX]
+  - [Flow, J, DONE]
+
+ehandling:
+  - [Flow, LABEL, FLOW_EX, 'FLOW FAILURE', '', '#E5484D', '', '', '', red]
+  - [Flow, J, DONE]
+  - [Flow, LABEL, VISA_EX, 'INSTRUMENT FAILURE', '', '#E5484D', '', '', '', red]
+  - [Flow, J, DONE]
+  - [Flow, LABEL, CAM_EX, 'CAMERA FAILURE', '', '#E5484D', '', '', '', red]
+  - [Flow, J, DONE]
+  - [Flow, LABEL, IMPRO_EX, 'VISION FAILURE', '', '#E5484D', '', '', '', red]
+  - [Flow, J, DONE]
+  - [Flow, LABEL, STD_EX, 'SYSTEM FAILURE', '', '#E5484D', '', '', '', red]
+  - [Flow, J, DONE]
+  - [Flow, LABEL, DONE, '', '', '', '', '', '', gray]
+
+# Runs on pass, fail, stop or crash. The operator then spends minutes clicking,
+# and this is what makes that safe.
+teardown:
+  - [Camera, SETEXPOSURE, UB101652, '120', '', '', '', '', '', 'leave the camera as found']
+  - [VISA, WRITE, DP2A243200206, 'INST:NSEL 1', '', '', '', '', '', 'select channel 1']
+  - [VISA, WRITE, DP2A243200206, 'OUTP OFF', '', '', '', '', '', 'de-energise CH1']
