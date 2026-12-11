@@ -1,0 +1,1171 @@
+{
+  "version": 1,
+  "taught_at": "2026-10-06T17:02:32",
+  "meta": {
+    "capture_program": "tools\\calibration\\privacy\\privacy_cal_leds.yaml",
+    "target_program": "programs/privacy/privacy.yaml",
+    "simulated": false,
+    "station": "",
+    "operator": "",
+    "calibration": "LEDs A-I",
+    "frame": {
+      "width": 1296,
+      "height": 972
+    }
+  },
+  "notes": [],
+  "sites": [
+    {
+      "uut": 0,
+      "name": "INTENSITY_A / COLOR_A",
+      "tests": [
+        "INTENSITY_A",
+        "COLOR_A"
+      ],
+      "key": "led.u0.a.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1013,
+        "cy": 252
+      },
+      "now": {
+        "cx": 752,
+        "cy": 262
+      },
+      "delta": [
+        -261,
+        10
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 29.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 33,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_A",
+          "uut": 0,
+          "was_cell": "1013,252,10,15,1,15",
+          "now_cell": "752,262,10,15,1,15"
+        },
+        {
+          "row": 34,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_A",
+          "uut": 0,
+          "was_cell": "1013,252,10,50",
+          "now_cell": "752,262,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 243,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_A",
+          "uut": 0
+        },
+        {
+          "row": 263,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_A",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_B / COLOR_B",
+      "tests": [
+        "INTENSITY_B",
+        "COLOR_B"
+      ],
+      "key": "led.u0.b.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1016,
+        "cy": 302
+      },
+      "now": {
+        "cx": 754,
+        "cy": 311
+      },
+      "delta": [
+        -262,
+        9
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 34.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 35,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_B",
+          "uut": 0,
+          "was_cell": "1016,302,10,15,1,15",
+          "now_cell": "754,311,10,15,1,15"
+        },
+        {
+          "row": 36,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_B",
+          "uut": 0,
+          "was_cell": "1016,302,10,50",
+          "now_cell": "754,311,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 244,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_B",
+          "uut": 0
+        },
+        {
+          "row": 264,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_B",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_C / COLOR_C",
+      "tests": [
+        "INTENSITY_C",
+        "COLOR_C"
+      ],
+      "key": "led.u0.c.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1018,
+        "cy": 350
+      },
+      "now": {
+        "cx": 755,
+        "cy": 360
+      },
+      "delta": [
+        -263,
+        10
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 31.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 37,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_C",
+          "uut": 0,
+          "was_cell": "1018,350,10,15,1,15",
+          "now_cell": "755,360,10,15,1,15"
+        },
+        {
+          "row": 38,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_C",
+          "uut": 0,
+          "was_cell": "1018,350,10,50",
+          "now_cell": "755,360,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 245,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_C",
+          "uut": 0
+        },
+        {
+          "row": 265,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_C",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_D / COLOR_D",
+      "tests": [
+        "INTENSITY_D",
+        "COLOR_D"
+      ],
+      "key": "led.u0.d.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1019,
+        "cy": 400
+      },
+      "now": {
+        "cx": 757,
+        "cy": 408
+      },
+      "delta": [
+        -262,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 33.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 39,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_D",
+          "uut": 0,
+          "was_cell": "1019,400,10,15,1,15",
+          "now_cell": "757,408,10,15,1,15"
+        },
+        {
+          "row": 40,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_D",
+          "uut": 0,
+          "was_cell": "1019,400,10,50",
+          "now_cell": "757,408,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 246,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_D",
+          "uut": 0
+        },
+        {
+          "row": 266,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_D",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_E / COLOR_E",
+      "tests": [
+        "INTENSITY_E",
+        "COLOR_E"
+      ],
+      "key": "led.u0.e.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1021,
+        "cy": 449
+      },
+      "now": {
+        "cx": 759,
+        "cy": 458
+      },
+      "delta": [
+        -262,
+        9
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 31.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 41,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_E",
+          "uut": 0,
+          "was_cell": "1021,449,10,15,1,15",
+          "now_cell": "759,458,10,15,1,15"
+        },
+        {
+          "row": 42,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_E",
+          "uut": 0,
+          "was_cell": "1021,449,10,50",
+          "now_cell": "759,458,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 247,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_E",
+          "uut": 0
+        },
+        {
+          "row": 267,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_E",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_F / COLOR_F",
+      "tests": [
+        "INTENSITY_F",
+        "COLOR_F"
+      ],
+      "key": "led.u0.f.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1023,
+        "cy": 498
+      },
+      "now": {
+        "cx": 761,
+        "cy": 507
+      },
+      "delta": [
+        -262,
+        9
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 34.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 43,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_F",
+          "uut": 0,
+          "was_cell": "1023,498,10,15,1,15",
+          "now_cell": "761,507,10,15,1,15"
+        },
+        {
+          "row": 44,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_F",
+          "uut": 0,
+          "was_cell": "1023,498,10,50",
+          "now_cell": "761,507,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 248,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_F",
+          "uut": 0
+        },
+        {
+          "row": 268,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_F",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_G / COLOR_G",
+      "tests": [
+        "INTENSITY_G",
+        "COLOR_G"
+      ],
+      "key": "led.u0.g.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1024,
+        "cy": 548
+      },
+      "now": {
+        "cx": 762,
+        "cy": 556
+      },
+      "delta": [
+        -262,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 34.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 45,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_G",
+          "uut": 0,
+          "was_cell": "1024,548,10,15,1,15",
+          "now_cell": "762,556,10,15,1,15"
+        },
+        {
+          "row": 46,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_G",
+          "uut": 0,
+          "was_cell": "1024,548,10,50",
+          "now_cell": "762,556,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 249,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_G",
+          "uut": 0
+        },
+        {
+          "row": 269,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_G",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_H / COLOR_H",
+      "tests": [
+        "INTENSITY_H",
+        "COLOR_H"
+      ],
+      "key": "led.u0.h.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1026,
+        "cy": 597
+      },
+      "now": {
+        "cx": 764,
+        "cy": 605
+      },
+      "delta": [
+        -262,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 29.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 47,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_H",
+          "uut": 0,
+          "was_cell": "1026,597,10,15,1,15",
+          "now_cell": "764,605,10,15,1,15"
+        },
+        {
+          "row": 48,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_H",
+          "uut": 0,
+          "was_cell": "1026,597,10,50",
+          "now_cell": "764,605,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 250,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_H",
+          "uut": 0
+        },
+        {
+          "row": 270,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_H",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 0,
+      "name": "INTENSITY_I / COLOR_I",
+      "tests": [
+        "INTENSITY_I",
+        "COLOR_I"
+      ],
+      "key": "led.u0.i.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 1027,
+        "cy": 646
+      },
+      "now": {
+        "cx": 765,
+        "cy": 654
+      },
+      "delta": [
+        -262,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 29.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 49,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_I",
+          "uut": 0,
+          "was_cell": "1027,646,10,15,1,15",
+          "now_cell": "765,654,10,15,1,15"
+        },
+        {
+          "row": 50,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_I",
+          "uut": 0,
+          "was_cell": "1027,646,10,50",
+          "now_cell": "765,654,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 251,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_I",
+          "uut": 0
+        },
+        {
+          "row": 271,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_I",
+          "uut": 0
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_A / COLOR_A",
+      "tests": [
+        "INTENSITY_A",
+        "COLOR_A"
+      ],
+      "key": "led.u1.a.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 882,
+        "cy": 257
+      },
+      "now": {
+        "cx": 623,
+        "cy": 268
+      },
+      "delta": [
+        -259,
+        11
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 33.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 51,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_A",
+          "uut": 1,
+          "was_cell": "882,257,10,15,1,15",
+          "now_cell": "623,268,10,15,1,15"
+        },
+        {
+          "row": 52,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_A",
+          "uut": 1,
+          "was_cell": "882,257,10,50",
+          "now_cell": "623,268,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 253,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_A",
+          "uut": 1
+        },
+        {
+          "row": 273,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_A",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_B / COLOR_B",
+      "tests": [
+        "INTENSITY_B",
+        "COLOR_B"
+      ],
+      "key": "led.u1.b.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 884,
+        "cy": 306
+      },
+      "now": {
+        "cx": 624,
+        "cy": 316
+      },
+      "delta": [
+        -260,
+        10
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 31.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 53,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_B",
+          "uut": 1,
+          "was_cell": "884,306,10,15,1,15",
+          "now_cell": "624,316,10,15,1,15"
+        },
+        {
+          "row": 54,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_B",
+          "uut": 1,
+          "was_cell": "884,306,10,50",
+          "now_cell": "624,316,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 254,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_B",
+          "uut": 1
+        },
+        {
+          "row": 274,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_B",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_C / COLOR_C",
+      "tests": [
+        "INTENSITY_C",
+        "COLOR_C"
+      ],
+      "key": "led.u1.c.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 886,
+        "cy": 355
+      },
+      "now": {
+        "cx": 626,
+        "cy": 364
+      },
+      "delta": [
+        -260,
+        9
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 35.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 55,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_C",
+          "uut": 1,
+          "was_cell": "886,355,10,15,1,15",
+          "now_cell": "626,364,10,15,1,15"
+        },
+        {
+          "row": 56,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_C",
+          "uut": 1,
+          "was_cell": "886,355,10,50",
+          "now_cell": "626,364,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 255,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_C",
+          "uut": 1
+        },
+        {
+          "row": 275,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_C",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_D / COLOR_D",
+      "tests": [
+        "INTENSITY_D",
+        "COLOR_D"
+      ],
+      "key": "led.u1.d.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 888,
+        "cy": 404
+      },
+      "now": {
+        "cx": 627,
+        "cy": 413
+      },
+      "delta": [
+        -261,
+        9
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 32.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 57,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_D",
+          "uut": 1,
+          "was_cell": "888,404,10,15,1,15",
+          "now_cell": "627,413,10,15,1,15"
+        },
+        {
+          "row": 58,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_D",
+          "uut": 1,
+          "was_cell": "888,404,10,50",
+          "now_cell": "627,413,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 256,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_D",
+          "uut": 1
+        },
+        {
+          "row": 276,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_D",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_E / COLOR_E",
+      "tests": [
+        "INTENSITY_E",
+        "COLOR_E"
+      ],
+      "key": "led.u1.e.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 890,
+        "cy": 454
+      },
+      "now": {
+        "cx": 629,
+        "cy": 462
+      },
+      "delta": [
+        -261,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 35.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 59,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_E",
+          "uut": 1,
+          "was_cell": "890,454,10,15,1,15",
+          "now_cell": "629,462,10,15,1,15"
+        },
+        {
+          "row": 60,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_E",
+          "uut": 1,
+          "was_cell": "890,454,10,50",
+          "now_cell": "629,462,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 257,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_E",
+          "uut": 1
+        },
+        {
+          "row": 277,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_E",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_F / COLOR_F",
+      "tests": [
+        "INTENSITY_F",
+        "COLOR_F"
+      ],
+      "key": "led.u1.f.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 892,
+        "cy": 503
+      },
+      "now": {
+        "cx": 631,
+        "cy": 511
+      },
+      "delta": [
+        -261,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 35.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 61,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_F",
+          "uut": 1,
+          "was_cell": "892,503,10,15,1,15",
+          "now_cell": "631,511,10,15,1,15"
+        },
+        {
+          "row": 62,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_F",
+          "uut": 1,
+          "was_cell": "892,503,10,50",
+          "now_cell": "631,511,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 258,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_F",
+          "uut": 1
+        },
+        {
+          "row": 278,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_F",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_G / COLOR_G",
+      "tests": [
+        "INTENSITY_G",
+        "COLOR_G"
+      ],
+      "key": "led.u1.g.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 893,
+        "cy": 552
+      },
+      "now": {
+        "cx": 632,
+        "cy": 560
+      },
+      "delta": [
+        -261,
+        8
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 31.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 63,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_G",
+          "uut": 1,
+          "was_cell": "893,552,10,15,1,15",
+          "now_cell": "632,560,10,15,1,15"
+        },
+        {
+          "row": 64,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_G",
+          "uut": 1,
+          "was_cell": "893,552,10,50",
+          "now_cell": "632,560,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 259,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_G",
+          "uut": 1
+        },
+        {
+          "row": 279,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_G",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_H / COLOR_H",
+      "tests": [
+        "INTENSITY_H",
+        "COLOR_H"
+      ],
+      "key": "led.u1.h.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 895,
+        "cy": 601
+      },
+      "now": {
+        "cx": 633,
+        "cy": 608
+      },
+      "delta": [
+        -262,
+        7
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 33.5,
+      "note": "",
+      "refs": [
+        {
+          "row": 65,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_H",
+          "uut": 1,
+          "was_cell": "895,601,10,15,1,15",
+          "now_cell": "633,608,10,15,1,15"
+        },
+        {
+          "row": 66,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_H",
+          "uut": 1,
+          "was_cell": "895,601,10,50",
+          "now_cell": "633,608,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 260,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_H",
+          "uut": 1
+        },
+        {
+          "row": 280,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_H",
+          "uut": 1
+        }
+      ]
+    },
+    {
+      "uut": 1,
+      "name": "INTENSITY_I / COLOR_I",
+      "tests": [
+        "INTENSITY_I",
+        "COLOR_I"
+      ],
+      "key": "led.u1.i.cont",
+      "file": "programs/privacy/privacy-values.json",
+      "was": {
+        "cx": 896,
+        "cy": 650
+      },
+      "now": {
+        "cx": 635,
+        "cy": 657
+      },
+      "delta": [
+        -261,
+        7
+      ],
+      "tol": 10.0,
+      "within_tolerance": false,
+      "area": 34.0,
+      "note": "",
+      "refs": [
+        {
+          "row": 67,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "INTENSITY_I",
+          "uut": 1,
+          "was_cell": "896,650,10,15,1,15",
+          "now_cell": "635,657,10,15,1,15"
+        },
+        {
+          "row": 68,
+          "module": "",
+          "verb": "<Vars>",
+          "column": 2,
+          "group": 0,
+          "test_id": "COLOR_I",
+          "uut": 1,
+          "was_cell": "896,650,10,50",
+          "now_cell": "635,657,10,50"
+        }
+      ],
+      "uses": [
+        {
+          "row": 261,
+          "verb": "EVALCONT",
+          "test_id": "INTENSITY_I",
+          "uut": 1
+        },
+        {
+          "row": 281,
+          "verb": "EVALLEDS",
+          "test_id": "COLOR_I",
+          "uut": 1
+        }
+      ]
+    }
+  ]
+}
