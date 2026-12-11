@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Product test - ngwart</title>
+  <meta name="description" content="One product's end-of-line test on the ngwart stations, in detail: sequence, power, camera, every test point and its limit, calibrations and records.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("ngwart-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2a78d6"/><path d="M5 18h5l3-8 4 13 3-9 2 4h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>ngwart<span>end-of-line test</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="./">How it works</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="results.html">Results</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="products.html">Products</a> <span aria-hidden="true">/</span> <span id="crumb">&hellip;</span></nav>
+    <header class="product-head" id="head"></header>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <div class="wrap">
+      <a href="#live">Results</a>
+      <a href="#sequence">Sequence</a>
+      <a href="#power">Power and detection</a>
+      <a href="#camera">Camera</a>
+      <a href="#points">Test points</a>
+      <a href="#calibration">Calibration</a>
+      <a href="#failures">When a step fails</a>
+      <a href="#records">Records</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="section" id="live" style="padding-top:3rem">
+      <div class="section-head" style="margin-bottom:1.25rem">
+        <p class="eyebrow">From the stations</p>
+        <h2>Results so far</h2>
+      </div>
+      <div id="live-body"></div>
+    </section>
+
+    <section class="section" id="sequence">
+      <div class="split">
+        <div class="section-head" style="position:sticky;top:8rem">
+          <p class="eyebrow">Sequence</p>
+          <h2>The cycle, step by step</h2>
+          <p>Each step is a label in the product's table, in the order it runs, with what happens under it: waits,
+            frames, relays, supply settings and the points it judges.</p>
+        </div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="power">
+      <div class="section-head">
+        <p class="eyebrow">Power and detection</p>
+        <h2>How the boards are found and powered</h2>
+      </div>
+      <div class="power" id="power-body"></div>
+    </section>
+
+    <section class="section" id="camera">
+      <div class="section-head">
+        <p class="eyebrow">Camera</p>
+        <h2>Where the camera looks</h2>
+        <p id="camera-intro"></p>
+      </div>
+      <div class="view">
+        <figure style="margin:0">
+          <svg class="frame" id="frame" role="img" aria-labelledby="frame-title"><title id="frame-title">Indicator positions in the camera frame</title></svg>
+          <figcaption class="small muted" id="frame-caption" style="margin-top:.6rem"></figcaption>
+        </figure>
+        <div class="grid" style="gap:1rem">
+          <div class="panel pad"><h3 style="margin-bottom:.8rem">Settings</h3><dl class="kv" id="camera-settings"></dl></div>
+          <div class="panel pad" id="colours-panel"><h3 style="margin-bottom:.8rem">Colour targets</h3><div class="swatches" id="colours"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="points">
+      <div class="section-head">
+        <p class="eyebrow">Test points</p>
+        <h2>Every point judged, with its limit</h2>
+        <p id="points-intro"></p>
+      </div>
+      <div class="chips" id="kinds" role="group" aria-label="Show" style="margin-bottom:1rem"></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Test</th><th>What</th><th>Read at</th><th>Limit</th><th>Boards</th></tr></thead>
+          <tbody id="checks"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="calibration">
+      <div class="section-head">
+        <p class="eyebrow">Calibration</p>
+        <h2>Calibrations for this product</h2>
+        <p>Run from the station's Tools menu with this product loaded. They write only its values file.</p>
+      </div>
+      <div class="grid cols-3" id="calibrations"></div>
+    </section>
+
+    <section class="section" id="failures">
+      <div class="split">
+        <div class="section-head">
+          <p class="eyebrow">Error handling</p>
+          <h2>When a step fails</h2>
+          <p>Every row names a handler. A failing measurement is not one of these &mdash; it is a FAIL point, and the
+            board leaves the cycle &mdash; these are for a step that could not run at all.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Handler</th><th>Shown as</th><th>Then</th></tr></thead>
+            <tbody id="handlers"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="records">
+      <div class="split">
+        <div class="section-head">
+          <p class="eyebrow">Records</p>
+          <h2>What every board leaves behind</h2>
+          <p>On the station, a folder per board; and here, a row in the results with every point.</p>
+        </div>
+        <div class="panel"><pre class="tree" id="tree"></pre></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ngwart &middot; the end-of-line test sequencer</span>
+    <a href="https://genhttp.dev/" rel="nofollow">Made with GenHTTP Lambda</a>
+  </div>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<script type="module" src="product.js"></script>
+</body>
+</html>

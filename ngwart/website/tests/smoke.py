@@ -62,7 +62,8 @@ def main(argv):
         if not ok:
             failed.append(name)
 
-    for path in ("", "products.html", "results.html", "site.css", "results.js", "icon.svg"):
+    for path in ("", "products.html", "product.html?id=1168esg", "results.html", "site.css", "site.js",
+                 "product.js", "results.js", "products.json", "icon.svg"):
         status, _ = request("GET", path)
         check(f"GET {path or './'} is served", status == 200, status)
 

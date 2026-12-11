@@ -33,7 +33,7 @@ Everything is bounded and refused with 400 and the reason, which the station wri
 
 ## Live updates
 
-`api/events` is a server-sent event stream, as `demo-live` does it. Every open stream has a bounded queue (64, the oldest dropped first); a post drops its boards into every queue and is done, so a slow browser never holds a station up. Each board is an event of type `board` with the same JSON as a row of the list. A comment every 20 seconds keeps proxies from closing a quiet stream.
+`api/events` is a server-sent event stream, as `demo-live` does it. It opens with a comment, so a browser knows at once that it is connected rather than waiting for the first board. Every open stream has a bounded queue (64, the oldest dropped first); a post drops its boards into every queue and is done, so a slow browser never holds a station up. Each board is an event of type `board` with the same JSON as a row of the list. A comment every 20 seconds keeps proxies from closing a quiet stream.
 
 The page never asks on a timer. It loads when it opens or a filter changes, adds boards from the stream, and reloads the list and the tiles once when a dropped stream comes back -- so a board that arrived while it was away is not missed. A stream that is refused (the site was being redeployed) is opened again a few seconds later, with the page's data reloaded.
 
@@ -43,7 +43,15 @@ A query the database could not run would first appear as a broken results page f
 
 ## The pages
 
-Plain HTML, one stylesheet and one module script, light and dark. The product pages are written by hand from the station's tables (`programs/<product>/<product>.yaml` in ngine): **when a table's limits, sequence or calibrations change, `products.html` changes with it.** No hardware serials are published -- the instruments are named by kind.
+Plain HTML, one stylesheet (`site.css`), a shared module (`site.js`: the theme switch and what the pages have in common) and a module per page where it needs one.
+
+**Light and dark.** Colours are tokens on `:root`, with a dark set chosen for dark rather than inverted. The device's preference picks one; the switch in the bar overrides it and is remembered in that browser (`localStorage`, `ngwart-theme`). A line in each page's head applies the choice before anything is drawn, so a page never flashes the other theme. Status is never colour alone: pass and fail carry an icon and a word.
+
+**The product pages are generated, not written.** `ngwart/tools/website_data.py` reads each product's table, values file and calibrations and writes `resources/web/products.json`; the home page, `products.html` and `product.html?id=<id>` are drawn from it. `tools/deploy_website.py` runs it before every deploy, so the site cannot describe a table other than the one in the repository. What a table cannot say for itself -- a product's tagline, its description, its notes -- is in `PRODUCTS` at the top of the generator, and a new product is a new entry there.
+
+- **No hardware serials or USB ids**, ever: instruments are named by kind. `tests/test_website_data.py` checks every table's ids against what is written.
+- **The power path comes from the comments** on the rows that close the relays (`CH1 + ON –> DVI2 K15 ON – UUT 2`: a supply terminal, through a relay, to a board). The dash after the channel is the minus terminal. A channel feeds every board its relays reach; only without relays do the rows that set a channel up say which boards it feeds.
+- **Plain-text dashes are typeset**: the ` -- ` of the tables and calibration notes is written as a dash.
 
 Every page carries `noindex`: this is an internal tool, not something to be found. The foot of every page carries the platform's "Made with GenHTTP Lambda" line, with `rel="nofollow"`.
 

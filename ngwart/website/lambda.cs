@@ -60,6 +60,13 @@ var events = EventSource.Create()
                         {
                             using var listener = feed.Listen();
 
+                            // a word at once, so the page knows it is live now rather
+                            // than when the first board or keep-alive arrives
+                            if (!await connection.CommentAsync("connected"))
+                            {
+                                return;
+                            }
+
                             while (connection.Connected)
                             {
                                 var board = await listener.NextAsync(TimeSpan.FromSeconds(20));

@@ -1,0 +1,5166 @@
+{
+ "products": [
+  {
+   "id": "1168esg",
+   "name": "1168ESG",
+   "program": "1168ESG",
+   "tagline": "One board, 32 voltages and 18 indicators",
+   "about": "A single board on position 1, powered straight from CH1. Its supply current, 32 test points on the Rigol M300 data logger and 18 indicators are checked in that order — electrical first, so a missing rail is reported as the rail and not as a row of dark indicators.",
+   "status": "new",
+   "notes": [
+    "Indicator positions, their colour target and the voltage limits are placeholders until the fixture has been calibrated and each test point's value is known."
+   ],
+   "boards": 1,
+   "pointsPerBoard": 69,
+   "pointsPerCycle": 69,
+   "expectedPoints": 69,
+   "detection": {
+    "positions": 1,
+    "hex": true
+   },
+   "supply": [
+    {
+     "channel": "CH1",
+     "volts": 13.5,
+     "amps": 2.0,
+     "uuts": [
+      0
+     ]
+    }
+   ],
+   "power": [],
+   "electromagnets": false,
+   "camera": {
+    "frames": 1,
+    "width": 1296,
+    "height": 972,
+    "exposures": [
+     120
+    ],
+    "thresholds": [
+     180
+    ]
+   },
+   "sequence": [
+    {
+     "label": "TOP",
+     "title": "Start",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "DETECTION",
+     "title": "Insert PCBA",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "START",
+     "title": "Test started",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER",
+     "title": "Powering unit",
+     "delay": 1.5,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "VOLT 13.5V",
+      "CURR 2A",
+      "OUTP ON"
+     ],
+     "tests": []
+    },
+    {
+     "label": "CURRENT",
+     "title": "Current On",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 1,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON"
+     ]
+    },
+    {
+     "label": "VOLTAGES",
+     "title": "Voltages",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 32,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "VOLT_01",
+      "VOLT_02",
+      "VOLT_03",
+      "VOLT_04",
+      "VOLT_05",
+      "VOLT_06",
+      "VOLT_07",
+      "VOLT_08",
+      "VOLT_09",
+      "VOLT_10",
+      "VOLT_11",
+      "VOLT_12",
+      "VOLT_13",
+      "VOLT_14",
+      "VOLT_15",
+      "VOLT_16",
+      "VOLT_17",
+      "VOLT_18",
+      "VOLT_19",
+      "VOLT_20",
+      "VOLT_21",
+      "VOLT_22",
+      "VOLT_23",
+      "VOLT_24",
+      "VOLT_25",
+      "VOLT_26",
+      "VOLT_27",
+      "VOLT_28",
+      "VOLT_29",
+      "VOLT_30",
+      "VOLT_31",
+      "VOLT_32"
+     ]
+    },
+    {
+     "label": "LEDS",
+     "title": "LEDs On",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "COLOR_01",
+      "COLOR_02",
+      "COLOR_03",
+      "COLOR_04",
+      "COLOR_05",
+      "COLOR_06",
+      "COLOR_07",
+      "COLOR_08",
+      "COLOR_09",
+      "COLOR_10",
+      "COLOR_11",
+      "COLOR_12",
+      "COLOR_13",
+      "COLOR_14",
+      "COLOR_15",
+      "COLOR_16",
+      "COLOR_17",
+      "COLOR_18",
+      "INTENSITY_01",
+      "INTENSITY_02",
+      "INTENSITY_03",
+      "INTENSITY_04",
+      "INTENSITY_05",
+      "INTENSITY_06",
+      "INTENSITY_07",
+      "INTENSITY_08",
+      "INTENSITY_09",
+      "INTENSITY_10",
+      "INTENSITY_11",
+      "INTENSITY_12",
+      "INTENSITY_13",
+      "INTENSITY_14",
+      "INTENSITY_15",
+      "INTENSITY_16",
+      "INTENSITY_17",
+      "INTENSITY_18"
+     ]
+    },
+    {
+     "label": "VALIDATE",
+     "title": "VALIDATE",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "SHUTDOWN_ALL",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "SAVE",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "END",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "REMOVE",
+     "title": "",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    }
+   ],
+   "checks": [
+    {
+     "section": "CURRENT",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH1",
+     "low": "0",
+     "high": "2",
+     "test": "CURRON",
+     "uuts": [
+      0
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 101",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_01",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 102",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_02",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 103",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_03",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 104",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_04",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 105",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_05",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 106",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_06",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 107",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_07",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 108",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_08",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 109",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_09",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 110",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_10",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 111",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_11",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 112",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_12",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 113",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_13",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 114",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_14",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 115",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_15",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 116",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_16",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 117",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_17",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 118",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_18",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 119",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_19",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 120",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_20",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 121",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_21",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 122",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_22",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 123",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_23",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 124",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_24",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 125",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_25",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 126",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_26",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 127",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_27",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 128",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_28",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 129",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_29",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 130",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_30",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 131",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_31",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "VOLTAGES",
+     "kind": "voltage",
+     "unit": "V",
+     "where": "Data logger channel 132",
+     "low": "-1",
+     "high": "15",
+     "test": "VOLT_32",
+     "uuts": [
+      0
+     ],
+     "what": "DC voltage"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_01",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_02",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_03",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_04",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_05",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_06",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_07",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_08",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_09",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_10",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_11",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_12",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_13",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_14",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_15",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_16",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_17",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_18",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_01",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_02",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_03",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_04",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_05",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_06",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_07",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_08",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_09",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_10",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_11",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_12",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_13",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_14",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_15",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_16",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_17",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "LEDS",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_18",
+     "uuts": [
+      0
+     ],
+     "what": "Indicator colour"
+    }
+   ],
+   "leds": [
+    {
+     "uut": 0,
+     "name": "01",
+     "x": 348,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_01",
+      "COLOR_01"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "02",
+     "x": 468,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_02",
+      "COLOR_02"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "03",
+     "x": 588,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_03",
+      "COLOR_03"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "04",
+     "x": 708,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_04",
+      "COLOR_04"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "05",
+     "x": 828,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_05",
+      "COLOR_05"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "06",
+     "x": 948,
+     "y": 366,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_06",
+      "COLOR_06"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "07",
+     "x": 348,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_07",
+      "COLOR_07"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "08",
+     "x": 468,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_08",
+      "COLOR_08"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "09",
+     "x": 588,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_09",
+      "COLOR_09"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "10",
+     "x": 708,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_10",
+      "COLOR_10"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "11",
+     "x": 828,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_11",
+      "COLOR_11"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "12",
+     "x": 948,
+     "y": 486,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_12",
+      "COLOR_12"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "13",
+     "x": 348,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_13",
+      "COLOR_13"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "14",
+     "x": 468,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_14",
+      "COLOR_14"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "15",
+     "x": 588,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_15",
+      "COLOR_15"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "16",
+     "x": 708,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_16",
+      "COLOR_16"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "17",
+     "x": 828,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_17",
+      "COLOR_17"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "18",
+     "x": 948,
+     "y": 606,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_18",
+      "COLOR_18"
+     ]
+    }
+   ],
+   "calibrations": [
+    {
+     "title": "Camera position and focus",
+     "notes": "Powers the board and holds it there while the camera is aimed and focused by hand. Aiming and focusing are physical jobs: the indicators have to stay lit and the frame has to be re-taken after every small movement. A capture that powers up, takes one picture and tears down is no use — by the time the frame is on screen the board is dark again. So this one does not power down on its own. Capture again re-takes the picture against the fixture that is already powered, and the sharpness figure beside it rises as focus improves; its absolute value means nothing, but watching it peak is a judgement that can be made reliably where \"does that look sharper\" cannot. Done runs teardown and releases the ports. Exposure 120 and threshold 180 are the test's own, so what is on screen is what the test will see. Re-run the LED position calibration afterwards — moving the camera is precisely what invalidates those coordinates.",
+     "holds": true,
+     "measures": [],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "White balance",
+     "notes": "Measures the camera's white-balance gains against LIT indicators, and keeps them so the test can apply them instead of re-deriving them every session. Why it exists: CALIBRATEWB grey-worlds whatever is in front of the lens. Run against a bare unpowered fixture it reads the green solder mask as a colour cast and pulls green gain down to neutralise it. Every indicator then measures green-deficient, the whole population crowds the lower edge of the EVALLEDS window, and single LEDs fail at random on good boards. So this powers the board first. The indicators are the thing being measured, so they are the right reference to neutralise on. 1168ESG.yaml applies the stored gains with SETWB at config time — which is also possible before anything is powered, where a calibration is not. Until this has been run once, the gains in its values file are privacy's. Re-run it when the lens, the lighting or the camera changes. The frame it captures is shown so the result can be looked at before it is kept.",
+     "holds": false,
+     "measures": [
+      "cam.wb"
+     ],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "LEDs 01-18",
+     "notes": "Calibrates all 18 indicators on the board. Powers the board from CH1 at 13.5 V with a 2 A limit, waits 1.5 s as the test does, and takes one frame at exposure 120, threshold 180: the same settings 1168ESG.yaml uses for its capture, so these are the contours the test itself sees.",
+     "holds": false,
+     "measures": [],
+     "minArea": 15,
+     "sites": 18,
+     "calibrated": null
+    }
+   ],
+   "handlers": [
+    {
+     "label": "FLOW_EX",
+     "title": "FLOW EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SERIAL_EX",
+     "title": "SERIAL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "VISA_EX",
+     "title": "VISA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "UI_EX",
+     "title": "UI EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "IMPRO_EX",
+     "title": "IMPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "CAM_EX",
+     "title": "CAMERA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "BANANAS",
+     "title": "BANANAS",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "STD_EX",
+     "title": "System FAIL",
+     "then": "DROP"
+    }
+   ],
+   "records": {
+    "folder": "1168ESG",
+    "files": [
+     "LOG.txt",
+     "DATA.txt",
+     "Captures/UUT_ON.jpg",
+     "Binary_Captures/UUT_ON.jpg"
+    ]
+   }
+  },
+  {
+   "id": "privacy",
+   "name": "PRIVACY",
+   "program": "privacy",
+   "tagline": "Two boards, nine indicators each",
+   "about": "Two boards, each switched onto a supply channel of its own by the relay board. One camera frame reads all eighteen indicators — nine per board, A to I — for brightness and colour.",
+   "status": "",
+   "notes": [],
+   "boards": 2,
+   "pointsPerBoard": 19,
+   "pointsPerCycle": 38,
+   "expectedPoints": null,
+   "detection": {
+    "positions": 2,
+    "hex": false
+   },
+   "supply": [
+    {
+     "channel": "CH1",
+     "volts": 14.0,
+     "amps": 1.0,
+     "uuts": [
+      1
+     ]
+    },
+    {
+     "channel": "CH2",
+     "volts": 14.0,
+     "amps": 1.0,
+     "uuts": [
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K16"
+    },
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K4"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K15"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K2"
+    }
+   ],
+   "electromagnets": false,
+   "camera": {
+    "frames": 1,
+    "width": 1296,
+    "height": 972,
+    "exposures": [
+     120
+    ],
+    "thresholds": [
+     180
+    ]
+   },
+   "sequence": [
+    {
+     "label": "TOP",
+     "title": "Start",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "DETECTION",
+     "title": "Insert PCBA",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "START",
+     "title": "Test started",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "INITIAL_CONDITIONS",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER",
+     "title": "Powering units",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 4,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER1",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "VOLT 14V",
+      "CURR 1A",
+      "OUTP ON"
+     ],
+     "tests": []
+    },
+    {
+     "label": "CURR_ON_1_2",
+     "title": "Current On 1,2",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON1"
+     ]
+    },
+    {
+     "label": "ON_LEDS_1_2",
+     "title": "LEDs On 1,2",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "COLOR_A",
+      "COLOR_B",
+      "COLOR_C",
+      "COLOR_D",
+      "COLOR_E",
+      "COLOR_F",
+      "COLOR_G",
+      "COLOR_H",
+      "COLOR_I",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F",
+      "INTENSITY_G",
+      "INTENSITY_H",
+      "INTENSITY_I"
+     ]
+    },
+    {
+     "label": "VALIDATE",
+     "title": "VALIDATE",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "SHUTDOWN_ALL",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "SAVE",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "END",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "REMOVE",
+     "title": "",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    }
+   ],
+   "checks": [
+    {
+     "section": "CURR_ON_1_2",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.262",
+     "high": "0.370",
+     "test": "CURRON1",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_G",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_H",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_I",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_G",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_H",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      194,
+      220,
+      250
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_I",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    }
+   ],
+   "leds": [
+    {
+     "uut": 0,
+     "name": "A",
+     "x": 752,
+     "y": 262,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "B",
+     "x": 754,
+     "y": 311,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "C",
+     "x": 755,
+     "y": 360,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "D",
+     "x": 757,
+     "y": 408,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "E",
+     "x": 759,
+     "y": 458,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "F",
+     "x": 761,
+     "y": 507,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "G",
+     "x": 762,
+     "y": 556,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_G",
+      "COLOR_G"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "H",
+     "x": 764,
+     "y": 605,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_H",
+      "COLOR_H"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "I",
+     "x": 765,
+     "y": 654,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_I",
+      "COLOR_I"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "A",
+     "x": 623,
+     "y": 268,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "B",
+     "x": 624,
+     "y": 316,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "C",
+     "x": 626,
+     "y": 364,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "D",
+     "x": 627,
+     "y": 413,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "E",
+     "x": 629,
+     "y": 462,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "F",
+     "x": 631,
+     "y": 511,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "G",
+     "x": 632,
+     "y": 560,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_G",
+      "COLOR_G"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "H",
+     "x": 633,
+     "y": 608,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_H",
+      "COLOR_H"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "I",
+     "x": 635,
+     "y": 657,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_I",
+      "COLOR_I"
+     ]
+    }
+   ],
+   "calibrations": [
+    {
+     "title": "Camera position and focus",
+     "notes": "Powers both boards and holds them there while the camera is aimed and focused by hand. Aiming and focusing are physical jobs: the indicators have to stay lit and the frame has to be re-taken after every small movement. A capture that powers up, takes one picture and tears down is no use — by the time the frame is on screen the board is dark again. So this one does not power down on its own. Capture again re-takes the picture against the fixture that is already powered, and the sharpness figure beside it rises as focus improves; its absolute value means nothing, but watching it peak is a judgement that can be made reliably where \"does that look sharper\" cannot. Done runs teardown and releases the ports. Exposure 120 and threshold 180 are the test's own, so what is on screen is what the test will see. Re-run the LED position calibration afterwards — moving the camera is precisely what invalidates those coordinates.",
+     "holds": true,
+     "measures": [],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "White balance",
+     "notes": "Measures the camera's white-balance gains against LIT indicators, and keeps them so the test can apply them instead of re-deriving them every session. Why it exists: CALIBRATEWB grey-worlds whatever is in front of the lens. Run at config time, as this table used to, that is a bare unpowered fixture — so it reads the green solder mask as a colour cast and pulls green gain down to neutralise it. Every indicator then measures about 25 counts green-deficient, the whole population crowds the lower edge of the EVALLEDS window, and single LEDs fail at random on good boards. So this powers both units first. The indicators are the thing being measured, so they are the right reference to neutralise on. Afterwards, privacy.yaml applies the stored gains with SETWB at config time — which is also possible before anything is powered, where a calibration is not. Re-run it when the lens, the lighting or the camera changes. The frame it captures is shown so the result can be looked at before it is kept.",
+     "holds": false,
+     "measures": [
+      "cam.wb"
+     ],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "LEDs A-I",
+     "notes": "Calibrates all 18 indicators — nine on each board. Powers both boards and takes one frame at exposure 120, threshold 180: the same settings privacy.yaml uses for its capture, so these are the contours the test itself sees. One board per supply channel at 1 A, as the test runs it.",
+     "holds": false,
+     "measures": [],
+     "minArea": 15,
+     "sites": 18,
+     "calibrated": "2026-10-06T17:02:32"
+    }
+   ],
+   "handlers": [
+    {
+     "label": "FLOW_EX",
+     "title": "FLOW EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SERIAL_EX",
+     "title": "SERIAL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SHELL_EX",
+     "title": "SHELL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "VISA_EX",
+     "title": "VISA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SCANNER_EX",
+     "title": "S/N EXCEPTION",
+     "then": ""
+    },
+    {
+     "label": "CAN_EX",
+     "title": "CAN EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "UI_EX",
+     "title": "UI EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "WORKER_EX",
+     "title": "WORKER ID?",
+     "then": "DROP"
+    },
+    {
+     "label": "BLE_EX",
+     "title": "BLE FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PSU_EX",
+     "title": "PSU FAILURE",
+     "then": "DROP"
+    },
+    {
+     "label": "IMPRO_EX",
+     "title": "IMPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "DATAPRO_EX",
+     "title": "DATAPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "CAM_EX",
+     "title": "CAMERA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "BANANAS",
+     "title": "BANANAS",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PRINT_EX",
+     "title": "PRINTER FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "STD_EX",
+     "title": "System FAIL",
+     "then": "DROP"
+    }
+   ],
+   "records": {
+    "folder": "PRIVACY",
+    "files": [
+     "LOG.txt",
+     "DATA.txt",
+     "Captures/UUT_1_2_ON.jpg",
+     "Binary_Captures/UUT_1_2_ON.jpg"
+    ]
+   }
+  },
+  {
+   "id": "smoked",
+   "name": "SMOKED",
+   "program": "smoked",
+   "tagline": "Cargo's fixture, two boards, one reading",
+   "about": "Tested on cargo's fixture without its electromagnets or button indicator: two boards, powered once and read once — nine indicators each.",
+   "status": "",
+   "notes": [],
+   "boards": 2,
+   "pointsPerBoard": 19,
+   "pointsPerCycle": 38,
+   "expectedPoints": null,
+   "detection": {
+    "positions": 2,
+    "hex": false
+   },
+   "supply": [
+    {
+     "channel": "CH1",
+     "volts": 13.5,
+     "amps": 1.0,
+     "uuts": [
+      1
+     ]
+    },
+    {
+     "channel": "CH2",
+     "volts": 13.5,
+     "amps": 1.0,
+     "uuts": [
+      0
+     ]
+    }
+   ],
+   "power": [
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K3"
+    },
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K4"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K1"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K2"
+    }
+   ],
+   "electromagnets": false,
+   "camera": {
+    "frames": 1,
+    "width": 1296,
+    "height": 972,
+    "exposures": [
+     120
+    ],
+    "thresholds": [
+     180
+    ]
+   },
+   "sequence": [
+    {
+     "label": "TOP",
+     "title": "Start",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "DETECTION",
+     "title": "Insert PCBA",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "START",
+     "title": "Test started",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "INITIAL_CONDITIONS",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER",
+     "title": "Powering units",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 4,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER1",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "VOLT 13.5V",
+      "CURR 1A",
+      "OUTP ON"
+     ],
+     "tests": []
+    },
+    {
+     "label": "CURR_ON_1_2",
+     "title": "Current On 1,2",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON1"
+     ]
+    },
+    {
+     "label": "ON_LEDS_1_2",
+     "title": "LEDs On 1,2",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "COLOR_A",
+      "COLOR_B",
+      "COLOR_C",
+      "COLOR_D",
+      "COLOR_E",
+      "COLOR_F",
+      "COLOR_G",
+      "COLOR_H",
+      "COLOR_I",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F",
+      "INTENSITY_G",
+      "INTENSITY_H",
+      "INTENSITY_I"
+     ]
+    },
+    {
+     "label": "VALIDATE",
+     "title": "VALIDATE",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "SHUTDOWN_ALL",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "SAVE",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "END",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "REMOVE",
+     "title": "",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    }
+   ],
+   "checks": [
+    {
+     "section": "CURR_ON_1_2",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.09",
+     "high": "0.11",
+     "test": "CURRON1",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_G",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_H",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "15",
+     "high": "",
+     "test": "INTENSITY_I",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_G",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_H",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      176,
+      224,
+      241
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_I",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    }
+   ],
+   "leds": [
+    {
+     "uut": 0,
+     "name": "A",
+     "x": 1013,
+     "y": 252,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "B",
+     "x": 1016,
+     "y": 302,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "C",
+     "x": 1018,
+     "y": 350,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "D",
+     "x": 1019,
+     "y": 400,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "E",
+     "x": 1021,
+     "y": 449,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "F",
+     "x": 1023,
+     "y": 498,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "G",
+     "x": 1024,
+     "y": 548,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_G",
+      "COLOR_G"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "H",
+     "x": 1026,
+     "y": 597,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_H",
+      "COLOR_H"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "I",
+     "x": 1027,
+     "y": 646,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "15",
+     "tests": [
+      "INTENSITY_I",
+      "COLOR_I"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "A",
+     "x": 882,
+     "y": 257,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "B",
+     "x": 884,
+     "y": 306,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "C",
+     "x": 886,
+     "y": 355,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "D",
+     "x": 888,
+     "y": 404,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "E",
+     "x": 890,
+     "y": 454,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "F",
+     "x": 892,
+     "y": 503,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "G",
+     "x": 893,
+     "y": 552,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_G",
+      "COLOR_G"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "H",
+     "x": 895,
+     "y": 601,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_H",
+      "COLOR_H"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "I",
+     "x": 896,
+     "y": 650,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_I",
+      "COLOR_I"
+     ]
+    }
+   ],
+   "calibrations": [
+    {
+     "title": "Camera position and focus",
+     "notes": "Powers both boards and holds them there while the camera is aimed and focused by hand. Aiming and focusing are physical jobs: the indicators have to stay lit and the frame has to be re-taken after every small movement. A capture that powers up, takes one picture and tears down is no use — by the time the frame is on screen the board is dark again. So this one does not power down on its own. Capture again re-takes the picture against the fixture that is already powered, and the sharpness figure beside it rises as focus improves; its absolute value means nothing, but watching it peak is a judgement that can be made reliably where \"does that look sharper\" cannot. Done runs teardown and releases the ports. Exposure 120 and threshold 180 are the test's own, so what is on screen is what the test will see. Re-run the LED position calibration afterwards — moving the camera is precisely what invalidates those coordinates.",
+     "holds": true,
+     "measures": [],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "White balance",
+     "notes": "Measures the camera's white-balance gains against LIT indicators, and keeps them so the test can apply them instead of re-deriving them every session. Why it exists: CALIBRATEWB grey-worlds whatever is in front of the lens. Run at config time, as this table used to, that is a bare unpowered fixture — so it reads the green solder mask as a colour cast and pulls green gain down to neutralise it. Every indicator then measures about 25 counts green-deficient, the whole population crowds the lower edge of the EVALLEDS window, and single LEDs fail at random on good boards. So this powers both units first. The indicators are the thing being measured, so they are the right reference to neutralise on. Afterwards, smoked.yaml applies the stored gains with SETWB at config time — which is also possible before anything is powered, where a calibration is not. Re-run it when the lens, the lighting or the camera changes. The frame it captures is shown so the result can be looked at before it is kept.",
+     "holds": false,
+     "measures": [
+      "cam.wb"
+     ],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "LEDs A-I",
+     "notes": "Calibrates all 18 indicators — nine on each board. Powers both boards and takes one frame at exposure 120, threshold 180: the same settings smoked.yaml uses for its capture, so these are the contours the test itself sees. One board per supply channel at 1 A, as the test runs it.",
+     "holds": false,
+     "measures": [],
+     "minArea": 15,
+     "sites": 18,
+     "calibrated": "2026-10-06T15:29:49"
+    }
+   ],
+   "handlers": [
+    {
+     "label": "FLOW_EX",
+     "title": "FLOW EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SERIAL_EX",
+     "title": "SERIAL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SHELL_EX",
+     "title": "SHELL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "VISA_EX",
+     "title": "VISA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SCANNER_EX",
+     "title": "S/N EXCEPTION",
+     "then": ""
+    },
+    {
+     "label": "CAN_EX",
+     "title": "CAN EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "UI_EX",
+     "title": "UI EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "WORKER_EX",
+     "title": "WORKER ID?",
+     "then": "DROP"
+    },
+    {
+     "label": "BLE_EX",
+     "title": "BLE FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PSU_EX",
+     "title": "PSU FAILURE",
+     "then": "DROP"
+    },
+    {
+     "label": "IMPRO_EX",
+     "title": "IMPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "DATAPRO_EX",
+     "title": "DATAPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "CAM_EX",
+     "title": "CAMERA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "BANANAS",
+     "title": "BANANAS",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PRINT_EX",
+     "title": "PRINTER FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "STD_EX",
+     "title": "System FAIL",
+     "then": "DROP"
+    }
+   ],
+   "records": {
+    "folder": "SMOKED",
+    "files": [
+     "LOG.txt",
+     "DATA.txt",
+     "Captures/UUT_1_2_ON.jpg",
+     "Binary_Captures/UUT_1_2_ON.jpg"
+    ]
+   }
+  },
+  {
+   "id": "cargo",
+   "name": "CARGO",
+   "program": "cargo",
+   "tagline": "Four boards, indicators and a button",
+   "about": "Four boards in two pairs. Besides its indicators, every board's button is tested: electromagnets on the fixture press it, the indicators have to go dark and the button's own indicator has to light, and then everything has to come back.",
+   "status": "",
+   "notes": [],
+   "boards": 4,
+   "pointsPerBoard": 28,
+   "pointsPerCycle": 112,
+   "expectedPoints": null,
+   "detection": {
+    "positions": 4,
+    "hex": false
+   },
+   "supply": [
+    {
+     "channel": "CH1",
+     "volts": 13.5,
+     "amps": 1.0,
+     "uuts": [
+      1,
+      3
+     ]
+    },
+    {
+     "channel": "CH2",
+     "volts": 13.5,
+     "amps": 1.0,
+     "uuts": [
+      0,
+      2
+     ]
+    }
+   ],
+   "power": [
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K3"
+    },
+    {
+     "board": 1,
+     "channel": "CH2",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K4"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K1"
+    },
+    {
+     "board": 2,
+     "channel": "CH1",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K2"
+    },
+    {
+     "board": 3,
+     "channel": "CH2",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K16"
+    },
+    {
+     "board": 3,
+     "channel": "CH2",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K4"
+    },
+    {
+     "board": 4,
+     "channel": "CH1",
+     "pole": "+",
+     "relayBoard": 2,
+     "relay": "K15"
+    },
+    {
+     "board": 4,
+     "channel": "CH1",
+     "pole": "−",
+     "relayBoard": 2,
+     "relay": "K2"
+    }
+   ],
+   "electromagnets": true,
+   "camera": {
+    "frames": 8,
+    "width": 1296,
+    "height": 972,
+    "exposures": [
+     120,
+     30000
+    ],
+    "thresholds": [
+     100,
+     180
+    ]
+   },
+   "sequence": [
+    {
+     "label": "TOP",
+     "title": "Start",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "DETECTION",
+     "title": "Insert PCBA",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "START",
+     "title": "Test started",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "INITIAL_CONDITIONS",
+     "title": "",
+     "delay": 1.0,
+     "captures": 0,
+     "relays": 4,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER",
+     "title": "Powering units",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 4,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "POWER1",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "VOLT 13.5V",
+      "CURR 1A",
+      "OUTP ON"
+     ],
+     "tests": []
+    },
+    {
+     "label": "CURR_ON_1_2",
+     "title": "Current On 1,2",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON1"
+     ]
+    },
+    {
+     "label": "ON_LEDS_1_2",
+     "title": "LEDs On 1,2",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "COLOR_A",
+      "COLOR_B",
+      "COLOR_C",
+      "COLOR_D",
+      "COLOR_E",
+      "COLOR_F",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "EIMAN_1_2",
+     "title": "",
+     "delay": 1.0,
+     "captures": 0,
+     "relays": 8,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "OFF_LEDS_1_2",
+     "title": "LEDs Off 1,2",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "CURR_IDLE_1_2",
+     "title": "Current Idle 1,2",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRIDLE"
+     ]
+    },
+    {
+     "label": "BUTTON_LED_1_2",
+     "title": "Button LED 1,2",
+     "delay": 1.0,
+     "captures": 1,
+     "relays": 8,
+     "measures": 0,
+     "exposures": [
+      "30000",
+      "120"
+     ],
+     "supply": [],
+     "tests": [
+      "INTENSITY_G"
+     ]
+    },
+    {
+     "label": "ON_AGAIN_1_2",
+     "title": "On Again 1,2",
+     "delay": 1.1,
+     "captures": 1,
+     "relays": 8,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON2",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "UUT_3_4",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 4,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "CURR_ON_3_4",
+     "title": "Current On 3,4",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "COLOR_A",
+      "COLOR_B",
+      "COLOR_C",
+      "COLOR_D",
+      "COLOR_E",
+      "COLOR_F",
+      "CURRON1",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "EIMAN_3_4",
+     "title": "Press Buttons 3,4",
+     "delay": 1.0,
+     "captures": 0,
+     "relays": 8,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "OFF_LEDS_3_4",
+     "title": "LEDs Off 3,4",
+     "delay": 0.1,
+     "captures": 1,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "CURR_IDLE_3_4",
+     "title": "Current Idle 3,4",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRIDLE"
+     ]
+    },
+    {
+     "label": "BUTTON_LED_3_4",
+     "title": "Button LED 3,4",
+     "delay": 1.0,
+     "captures": 1,
+     "relays": 8,
+     "measures": 0,
+     "exposures": [
+      "30000",
+      "120"
+     ],
+     "supply": [],
+     "tests": [
+      "INTENSITY_G"
+     ]
+    },
+    {
+     "label": "ON_AGAIN_3_4",
+     "title": "On Again 3,4",
+     "delay": 1.1,
+     "captures": 1,
+     "relays": 8,
+     "measures": 2,
+     "exposures": [],
+     "supply": [],
+     "tests": [
+      "CURRON2",
+      "INTENSITY_A",
+      "INTENSITY_B",
+      "INTENSITY_C",
+      "INTENSITY_D",
+      "INTENSITY_E",
+      "INTENSITY_F"
+     ]
+    },
+    {
+     "label": "VALIDATE",
+     "title": "VALIDATE",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "SHUTDOWN_ALL",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [
+      "OUTP OFF"
+     ],
+     "tests": []
+    },
+    {
+     "label": "SAVE",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "END",
+     "title": "",
+     "delay": 0.0,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    },
+    {
+     "label": "REMOVE",
+     "title": "",
+     "delay": 0.1,
+     "captures": 0,
+     "relays": 0,
+     "measures": 0,
+     "exposures": [],
+     "supply": [],
+     "tests": []
+    }
+   ],
+   "checks": [
+    {
+     "section": "CURR_ON_1_2",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.163",
+     "high": "0.271",
+     "test": "CURRON1",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "ON_LEDS_1_2",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_1_2",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "CURR_IDLE_1_2",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.009",
+     "high": "0.015",
+     "test": "CURRIDLE",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "BUTTON_LED_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "5",
+     "high": "",
+     "test": "INTENSITY_G",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_1_2",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.163",
+     "high": "0.271",
+     "test": "CURRON2",
+     "uuts": [
+      0,
+      1
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.163",
+     "high": "0.271",
+     "test": "CURRON1",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_A",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_B",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_C",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_D",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_E",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "CURR_ON_3_4",
+     "kind": "colour",
+     "unit": "",
+     "bgr": [
+      240,
+      240,
+      240
+     ],
+     "tolerance": 30,
+     "low": "",
+     "high": "",
+     "test": "COLOR_F",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator colour"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "OFF_LEDS_3_4",
+     "kind": "dark",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator dark"
+    },
+    {
+     "section": "CURR_IDLE_3_4",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.009",
+     "high": "0.015",
+     "test": "CURRIDLE",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Supply current"
+    },
+    {
+     "section": "BUTTON_LED_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "5",
+     "high": "",
+     "test": "INTENSITY_G",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_A",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_B",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_C",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_D",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_E",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "lit",
+     "unit": "px",
+     "low": "50",
+     "high": "",
+     "test": "INTENSITY_F",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Indicator lit"
+    },
+    {
+     "section": "ON_AGAIN_3_4",
+     "kind": "current",
+     "unit": "A",
+     "where": "Supply CH2",
+     "low": "0.163",
+     "high": "0.271",
+     "test": "CURRON2",
+     "uuts": [
+      2,
+      3
+     ],
+     "what": "Supply current"
+    }
+   ],
+   "leds": [
+    {
+     "uut": 0,
+     "name": "A",
+     "x": 1031,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "B",
+     "x": 1014,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "C",
+     "x": 998,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "D",
+     "x": 981,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "E",
+     "x": 964,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "F",
+     "x": 947,
+     "y": 682,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 0,
+     "name": "G",
+     "x": 915,
+     "y": 681,
+     "tol": 5.0,
+     "known": true,
+     "minArea": "5",
+     "tests": [
+      "INTENSITY_G"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "A",
+     "x": 663,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "B",
+     "x": 648,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "C",
+     "x": 632,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "D",
+     "x": 617,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "E",
+     "x": 602,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "F",
+     "x": 587,
+     "y": 678,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 1,
+     "name": "G",
+     "x": 543,
+     "y": 680,
+     "tol": 5.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_G"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "A",
+     "x": 1028,
+     "y": 427,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "B",
+     "x": 1011,
+     "y": 428,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "C",
+     "x": 994,
+     "y": 428,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "D",
+     "x": 978,
+     "y": 429,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "E",
+     "x": 961,
+     "y": 430,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "F",
+     "x": 944,
+     "y": 430,
+     "tol": 10.0,
+     "known": true,
+     "minArea": "50",
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 2,
+     "name": "G",
+     "x": 911,
+     "y": 431,
+     "tol": 5.0,
+     "known": true,
+     "minArea": "5",
+     "tests": [
+      "INTENSITY_G"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "A",
+     "x": 660,
+     "y": 438,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_A",
+      "COLOR_A"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "B",
+     "x": 645,
+     "y": 438,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_B",
+      "COLOR_B"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "C",
+     "x": 630,
+     "y": 439,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_C",
+      "COLOR_C"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "D",
+     "x": 615,
+     "y": 440,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_D",
+      "COLOR_D"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "E",
+     "x": 600,
+     "y": 440,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_E",
+      "COLOR_E"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "F",
+     "x": 585,
+     "y": 441,
+     "tol": 10.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_F",
+      "COLOR_F"
+     ]
+    },
+    {
+     "uut": 3,
+     "name": "G",
+     "x": 542,
+     "y": 439,
+     "tol": 5.0,
+     "known": true,
+     "minArea": null,
+     "tests": [
+      "INTENSITY_G"
+     ]
+    }
+   ],
+   "calibrations": [
+    {
+     "title": "Camera position and focus",
+     "notes": "Powers all four boards and holds them there while the camera is aimed and focused by hand. Aiming and focusing are physical jobs: the indicators have to stay lit and the frame has to be re-taken after every small movement. A capture that powers up, takes one picture and tears down is no use — by the time the frame is on screen the board is dark again. So this one does not power down on its own. Capture again re-takes the picture against the fixture that is already powered, and the sharpness figure beside it rises as focus improves; its absolute value means nothing, but watching it peak is a judgement that can be made reliably where \"does that look sharper\" cannot. Done runs teardown and releases the ports. Exposure 120 and threshold 180 are the test's own, so what is on screen is what the test will see. Re-run the LED position calibration afterwards — moving the camera is precisely what invalidates those coordinates.",
+     "holds": true,
+     "measures": [],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": null
+    },
+    {
+     "title": "White balance",
+     "notes": "Measures the camera's white-balance gains against LIT indicators, and keeps them so the test can apply them instead of re-deriving them every session. Why it exists: CALIBRATEWB grey-worlds whatever is in front of the lens. Run at config time, as cargo.yaml used to, that is a bare unpowered fixture — so it reads the green solder mask as a colour cast and pulls green gain down to neutralise it. Every indicator then measures about 25 counts green-deficient, the whole population crowds the lower edge of the EVALLEDS window, and single LEDs fail at random on good boards. So this powers all four units first. The indicators are the thing being measured, so they are the right reference to neutralise on. Afterwards, cargo.yaml applies the stored gains with SETWB at config time — which is also possible before anything is powered, where a calibration is not. Re-run it when the lens, the lighting or the camera changes. The frame it captures is shown so the result can be looked at before it is kept.",
+     "holds": false,
+     "measures": [
+      "cam.wb"
+     ],
+     "minArea": 50,
+     "sites": null,
+     "calibrated": "2026-08-05T17:46:44"
+    },
+    {
+     "title": "Button LED - UUT 1+2",
+     "notes": "Calibration capture for the button indicator on UUT 1 and 2. Sequence, each block copied from cargo.yaml by label: EIMAN to its initial position (INITIAL_CONDITIONS), power UUT 1 and 2 (POWER), press the buttons on 1 and 2 (EIMAN_1_2), then LIFT the armature clear (BUTTON_LED_1_2), then capture at 30000 us. The lift matters: without it the shutter opens on a magnet sitting over the button. It pulses the OTHER pair's coils (3+4), which is what cargo.yaml does immediately before its own button capture. Only two of the four are powered, so this covers two sites; UUT 3 and 4 are done by cargo_cal_button_34.yaml.",
+     "holds": false,
+     "measures": [],
+     "minArea": 5,
+     "sites": 2,
+     "calibrated": "2026-11-04T09:41:33"
+    },
+    {
+     "title": "Button LED - UUT 3+4",
+     "notes": "Calibration capture for the button indicator on UUT 3 and 4. The magnet sequence is the MIRROR of the 1+2 one: this pair presses with EIMAN 3+4 and lifts with 1+2, so its initial position is driven by 1+2. Sequence: EIMAN 1+2 to the initial position, open every relay and power UUT 3 and 4 (UUT_3_4), bring the supply up (POWER1), press the buttons (EIMAN_3_4), LIFT the armature clear (BUTTON_LED_3_4), then capture at 30000 us. The lift pulses the other pair's coils (1+2), which is what cargo.yaml does immediately before its own button capture — without it the shutter opens on a magnet.",
+     "holds": false,
+     "measures": [],
+     "minArea": 5,
+     "sites": 2,
+     "calibrated": "2026-11-04T09:41:54"
+    },
+    {
+     "title": "LEDs A-F",
+     "notes": "Calibration capture for the bright indicators, A to F — 24 of the 28 sites. Powers all four boards and takes one frame at exposure 120, threshold 180: the same settings cargo.yaml uses for its *_on captures, so these are the contours the test itself sees. The button indicator G does not register at this exposure and is calibrated by cargo_cal_button.yaml instead. CURRENT LIMIT: cargo.yaml sets 1 A per channel for one board; this powers two per channel and sets 2 A. Check the fixture takes that — if the supply folds back the indicators dim, and coordinates taught from them are wrong with nothing reporting it.",
+     "holds": false,
+     "measures": [],
+     "minArea": 50,
+     "sites": 24,
+     "calibrated": "2026-11-04T09:40:37"
+    }
+   ],
+   "handlers": [
+    {
+     "label": "FLOW_EX",
+     "title": "FLOW EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SERIAL_EX",
+     "title": "SERIAL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SHELL_EX",
+     "title": "SHELL EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "VISA_EX",
+     "title": "VISA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "SCANNER_EX",
+     "title": "S/N EXCEPTION",
+     "then": ""
+    },
+    {
+     "label": "CAN_EX",
+     "title": "CAN EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "UI_EX",
+     "title": "UI EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "WORKER_EX",
+     "title": "WORKER ID?",
+     "then": "DROP"
+    },
+    {
+     "label": "BLE_EX",
+     "title": "BLE FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PSU_EX",
+     "title": "PSU FAILURE",
+     "then": "DROP"
+    },
+    {
+     "label": "IMPRO_EX",
+     "title": "IMPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "DATAPRO_EX",
+     "title": "DATAPRO EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "CAM_EX",
+     "title": "CAMERA EXCEPTION",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "BANANAS",
+     "title": "BANANAS",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "PRINT_EX",
+     "title": "PRINTER FAILURE",
+     "then": "SHUTDOWN_ALL"
+    },
+    {
+     "label": "STD_EX",
+     "title": "System FAIL",
+     "then": "DROP"
+    }
+   ],
+   "records": {
+    "folder": "CARGO",
+    "files": [
+     "LOG.txt",
+     "DATA.txt",
+     "Captures/UUT_1_2_ON.jpg",
+     "Binary_Captures/UUT_1_2_ON.jpg",
+     "Captures/UUT_1_2_OFF.jpg",
+     "Binary_Captures/UUT_1_2_OFF.jpg",
+     "Captures/UUT_1_2_BUTTON.jpg",
+     "Binary_Captures/UUT_1_2_BUTTON.jpg",
+     "Captures/UUT_1_2_ON2.jpg",
+     "Binary_Captures/UUT_1_2_ON2.jpg",
+     "Captures/UUT_3_4_ON.jpg",
+     "Binary_Captures/UUT_3_4_ON.jpg",
+     "Captures/UUT_3_4_OFF.jpg",
+     "Binary_Captures/UUT_3_4_OFF.jpg",
+     "Captures/UUT_3_4_BUTTON.jpg",
+     "Binary_Captures/UUT_3_4_BUTTON.jpg",
+     "Captures/UUT_3_4_ON2.jpg",
+     "Binary_Captures/UUT_3_4_ON2.jpg"
+    ]
+   }
+  }
+ ]
+}

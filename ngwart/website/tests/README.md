@@ -7,13 +7,14 @@ python tests/smoke.py <address>            reads only: the pages, the API, what 
 python tests/smoke.py <address> --write    also: a simulated board goes in, once, and comes out again
 ```
 
-Run `--write` against a feature's preview (`https://ngwart.genhttp.run/features/<feature>/`), not the live site: the board it sends is kept wherever it is sent. It is simulated, so the results hide it unless "Include simulated runs" is ticked. It ends with 0 when everything passed and 1, naming what failed, when something did not.
+Run `--write` against a feature's preview (`https://www.genhttp.dev/features/<feature>/`), not the live site: the board it sends is kept wherever it is sent. It is simulated, so the results hide it unless "Include simulated runs" is ticked. It ends with 0 when everything passed and 1, naming what failed, when something did not.
 
 ## What has to keep working
 
 | Behaviour | Request | Expected |
 |---|---|---|
-| The pages are served | `GET ./`, `products.html`, `results.html`, `site.css`, `results.js`, `icon.svg` | 200 |
+| The pages are served | `GET ./`, `products.html`, `product.html?id=1168esg`, `results.html`, `site.css`, `site.js`, `product.js`, `results.js`, `products.json`, `icon.svg` | 200 |
+| Every product has its data | `GET products.json` | `products: [...]`, one per product, from `tools/website_data.py` |
 | A board goes in | `POST station/results` with a board | 201, `{ id, units, repeated: false }` |
 | Sent twice, kept once | the same post again | 200, `repeated: true` |
 | A malformed board | an id with spaces, no units, a result that is not PASS/FAIL/RETRY/IRR | 400 with the reason |

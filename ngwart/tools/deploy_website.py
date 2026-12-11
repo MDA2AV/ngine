@@ -4,6 +4,9 @@
     py tools/deploy_website.py "what this version changes" --save     saves only
     py tools/deploy_website.py "what it changes" --feature <id>       into a feature, online at its preview
 
+products.json is written from the product tables first (tools/website_data.py),
+so the product pages always say what the tables do.
+
 The lambda's editor key is read from GENHTTP_EDITOR_KEY -- never from a file in
 this repository, which is pushed to GitHub, and anybody holding the key can
 change the site. The files are zipped as the lambda names them (lambda.cs,
@@ -49,6 +52,11 @@ def main(argv: list[str]) -> int:
         return 2
     change, deploy = argv[1], "--save" not in argv[2:]
     feature = argv[argv.index("--feature") + 1] if "--feature" in argv[2:-1] else None
+
+    # the product pages are only as current as products.json: write it from the
+    # tables first, every time, so a deploy can never ship a stale one
+    import website_data
+    website_data.main()
 
     body = pack(WEBSITE)
     query = urllib.parse.urlencode({"deploy": str(deploy).lower(), "change": change})
