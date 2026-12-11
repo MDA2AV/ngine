@@ -30,11 +30,13 @@ def seed(value: int) -> None:
 # --- serial -------------------------------------------------------------
 
 #: Simulated devices, keyed by the hardware id a program's FINDPORT looks for.
-#: Mirrors the cargo fixture: one control board and two Denkovi relay boards.
+#: Mirrors the bench: cargo's control board, the one privacy, smoked and
+#: 1168ESG use, and two Denkovi relay boards.
 SIM_DEVICES = {
     "066CFF3833554B3043165348 LOCATION=1-1:x.2": ("COM11", "Control board (sim)"),
     "DAE006GCA": ("COM12", "Denkovi DAE 1 (sim)"),
     "DAE00646A": ("COM13", "Denkovi DAE 2 (sim)"),
+    "066FFF3833554B3043165023 LOCATION=1-1:x.2": ("COM14", "Control board 2 (sim)"),
 }
 
 
@@ -128,14 +130,16 @@ class SimSerialPort:
             if pattern.search(text):
                 return response
 
-        # Control board: "d\n" is the detection poll used by cargo.ods. It
-        # returns 16 + a 4-bit mask of *absent* boards, so 16 means "all four
-        # present". Report nothing detected until detect_after polls, so the
-        # program's DETECTION retry loop is genuinely exercised.
+        # Control board: "d\n" is the detection poll. The real board answers
+        # with its IO pins as one hex number: bits 0-3 are the four positions,
+        # set when a board is seated, and bit 4 is start -- "1F" on cargo with
+        # all four in. Report every position seated but no start until
+        # detect_after polls, so the program's DETECTION retry loop is
+        # genuinely exercised.
         if text.strip() in ("d", "d\r"):
             self._poll_count += 1
-            value = 16 if self._poll_count >= self.detect_after else 16 + 15
-            return f"{value}\n".encode()
+            value = 0x1F if self._poll_count >= self.detect_after else 0x0F
+            return f"{value:02X}\n".encode()
 
         if text.strip() in ("r", "r\r"):
             return b"Outputs Reset\n"

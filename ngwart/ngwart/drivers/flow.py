@@ -133,7 +133,7 @@ def _num_hex(ctx, cell: str, what: str) -> float:
     digits are all 0-9 is read as decimal. Only replies containing A-F are read
     as hex. That ambiguity is inherent to an unprefixed hex value and cannot be
     resolved here -- if the board can answer "10", the table needs an explicit
-    radix, not a cleverer parser.
+    radix, not a cleverer parser. HEX2DEC is that radix.
     """
     raw = str(ctx.text(cell)).strip()
     try:
@@ -284,6 +284,26 @@ def mult(ctx, row):
 def div(ctx, row):
     """dest = a / b"""
     _arith(ctx, row, lambda x, y: x / y, "DIV")
+
+
+@verb(MODULE, "HEX2DEC", params=[p(2, "value", doc="hex text: '11', '1F', '0x11'"),
+                                 p(3, "dest")])
+def hex2dec(ctx, row):
+    """dest = value read as hexadecimal, always.
+
+    The explicit radix that JL's decimal-then-hex reading cannot give. The
+    control board reports its IO pins as one hex number -- pin 1 is bit 0,
+    pin 5 (start) is bit 4 -- so a board on position 1 with start given is
+    "11". Every digit of that is 0-9, so anything that tries decimal first
+    reads eleven: below 16, no start, and the fixture waits forever. Convert
+    the reply once, here, and JL and VALIDATE_DET compare plain integers.
+    """
+    raw = ctx.text(row.raw(2)).strip()
+    try:
+        value = int(raw, 16)
+    except ValueError:
+        raise VerbError(f"HEX2DEC: '{raw}' is not a hexadecimal number") from None
+    ctx.set_data(row.raw(3), value)
 
 
 # --- strings ------------------------------------------------------------

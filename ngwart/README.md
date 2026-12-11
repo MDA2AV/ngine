@@ -490,7 +490,7 @@ py run.py verbs --module Flow --long
 
 | Module | Verbs | |
 |---|---|---|
-| `FlowManager` | 42 | jumps, arithmetic, strings, files, limit evaluation |
+| `FlowManager` | 43 | jumps, arithmetic, strings, files, limit evaluation |
 | `WinSerialManager` | 48 | the `(op, payload, terminator, level)` matrix |
 | `UIManager` | 24 | grids, status, log, barcodes, progress |
 | `ImageProcessManager` | 15 | conversions, contours, LED checks, cropping |

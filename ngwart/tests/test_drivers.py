@@ -173,12 +173,17 @@ def test_simulated_supply_keeps_channels_separate():
     assert 4.9 < float(psu.query("MEAS:VOLT?")) < 5.1
 
 
-def test_detection_poll_reports_absent_then_present():
+def test_detection_poll_answers_in_hex_like_the_real_board():
+    """Bits 0-3 are the positions, bit 4 is start.
+
+    The simulator used to answer "31" in decimal, which only worked because
+    31 is 0x1F -- a table that reads the reply as the hex it is got 49.
+    """
     port = SimSerialPort("COM1", detect_after=2)
     port.write(b"d\n")
-    assert port.readline().strip() == b"31"      # 16 + all four missing
+    assert port.readline().strip() == b"0F"      # all four seated, no start
     port.write(b"d\n")
-    assert port.readline().strip() == b"16"      # all present
+    assert port.readline().strip() == b"1F"      # and start
 
 
 # --- flow verbs ---------------------------------------------------------
@@ -713,6 +718,65 @@ def test_jl_reports_a_value_that_is_neither():
     ctx.set_data("0,0,0", "ZZZ")
     with pytest.raises(VerbError, match="neither a decimal nor a hex"):
         call(ctx, "Flow", "JL", row("Flow", "JL", "DETECTION", "*0,0,0", "16"))
+
+
+# --- HEX2DEC: the explicit radix the detection reply needs ---------------
+
+def _hex2dec(ctx, raw):
+    ctx.set_data("0,0,0", raw)
+    call(ctx, "Flow", "HEX2DEC", row("Flow", "HEX2DEC", "*0,0,0", "1,0,0"))
+    return ctx.get_data("1,0,0")
+
+
+def test_hex2dec_reads_an_all_digit_reply_as_hex():
+    """"11" is pin 1 and start -- seventeen, not the eleven JL would read."""
+    assert _hex2dec(flow_ctx(), "11") == "17"
+
+
+def test_hex2dec_takes_letters_a_prefix_and_padding():
+    ctx = flow_ctx()
+    for raw, want in (("1F", "31"), ("0x11", "17"), (" 1e ", "30"), ("0F", "15")):
+        assert _hex2dec(ctx, raw) == want, raw
+
+
+def test_hex2dec_rejects_what_is_not_hex():
+    ctx = flow_ctx()
+    for raw in ("", "ZZ", "1.5"):
+        with pytest.raises(VerbError, match="not a hexadecimal number"):
+            _hex2dec(ctx, raw)
+
+
+def _single_board(reply):
+    """1168ESG's detection, as its table runs it: HEX2DEC, JL, VALIDATE_DET."""
+    ctx = flow_ctx()
+    ctx.init_alive(1)
+    ctx.program.labels["DETECTION"] = 0
+    _hex2dec(ctx, reply)
+    call(ctx, "Flow", "JL", row("Flow", "JL", "DETECTION", "*1,0,0", "16"))
+    if ctx.pending_jump is None:
+        call(ctx, "Cargo", "VALIDATE_DET", row("Cargo", "VALIDATE_DET", "*1,0,0"))
+    return ctx
+
+
+def test_a_board_and_start_starts_a_single_board_fixture():
+    ctx = _single_board("11")
+    assert ctx.pending_jump is None
+    assert ctx.alive == [1]
+
+
+def test_without_start_the_fixture_keeps_polling():
+    ctx = _single_board("01")                   # board in, start not given
+    assert ctx.pending_jump == "DETECTION"
+
+
+def test_start_without_a_board_kills_the_only_unit():
+    assert _single_board("10").alive == [0]
+
+
+def test_positions_2_to_4_do_not_matter_to_one_board():
+    """VALIDATE_DET reads as many bits as there are units, and that is one."""
+    assert _single_board("1F").alive == [1]
+    assert _single_board("1E").alive == [0]
 
 
 # --- legacy UI shim must absorb every way a Tk widget gets used ----------
