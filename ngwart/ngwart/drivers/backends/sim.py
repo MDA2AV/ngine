@@ -153,21 +153,44 @@ class SimSerialPort:
 
 # --- VISA ---------------------------------------------------------------
 
+def _scan_list(command: str) -> list[int]:
+    """The channels an M300-style scan list names: (@101), (@101:132), (@101:103,301)."""
+    m = re.search(r"\(@([^)]*)\)", command)
+    if not m:
+        return []
+    channels: list[int] = []
+    for part in m.group(1).split(","):
+        first, _, last = part.strip().partition(":")
+        if not first.isdigit() or (last and not last.isdigit()):
+            continue
+        channels.extend(range(int(first), int(last or first) + 1))
+    return channels
+
+
 class SimVisaInstrument:
-    """A simulated SCPI supply.
+    """A simulated SCPI supply -- and, given a scan list, a data logger.
 
     Tracks per-channel setpoints and output state so that a program which sets
     13.5 V and then measures gets 13.5 V back (plus a little noise), and one
     that measures with the output off gets ~0. Behaviour a flat mock cannot give.
+
+    A MEASure query that carries a scan list is the M300 reading its
+    multiplexer instead, and answers as the M300 does: one reading per
+    channel, comma-separated, in scientific notation. Every channel reads
+    ``daq_volts``; the simulator knows nothing of the board's rails.
     """
 
     def __init__(self, resource: str, timeout_ms: int = 10000,
-                 channels: int = 3, **_kw) -> None:
+                 channels: int = 3, daq_volts: float = 3.3,
+                 idn: str = "RIGOL TECHNOLOGIES,DP832,SIM0001,00.01.16",
+                 **_kw) -> None:
         self.resource = resource
         self.timeout_ms = timeout_ms
         self.channels = {i: {"volt": 0.0, "curr": 0.0, "out": False}
                          for i in range(1, channels + 1)}
         self.selected = 1
+        self.daq_volts = daq_volts
+        self.idn = idn
         self.history: list[str] = []
         self._closed = False
 
@@ -202,7 +225,13 @@ class SimVisaInstrument:
         cmd = command.strip().upper()
 
         if "IDN" in cmd:
-            return "RIGOL TECHNOLOGIES,DP832,SIM0001,00.01.16"
+            return self.idn
+
+        scanned = _scan_list(cmd)
+        if scanned and "MEAS" in cmd:
+            return ",".join(
+                f"{self.daq_volts + _rng.uniform(-0.005, 0.005):+.9E}"
+                for _ in scanned)
 
         chan = self._chan()
         if "MEAS" in cmd and "CURR" in cmd:

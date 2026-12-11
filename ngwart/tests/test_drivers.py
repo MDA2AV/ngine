@@ -860,6 +860,67 @@ def test_openall_can_be_asked_for_serial_resources(monkeypatch):
     assert any(r.startswith("ASRL") for r in seen), seen
 
 
+def _bus(monkeypatch, resources, idns):
+    """OPENALL over a simulated bus whose instruments say what they are."""
+    from ngwart.drivers import visa as visa_mod
+
+    monkeypatch.setattr(visa_mod, "SIM_RESOURCES", list(resources))
+    real_make = visa_mod.make_visa
+
+    def make(simulate, resource, timeout, **kw):
+        for marker, idn in idns.items():
+            if marker in resource:
+                kw["idn"] = idn
+        return real_make(simulate, resource, timeout, **kw)
+
+    monkeypatch.setattr(visa_mod, "make_visa", make)
+    ctx = flow_ctx()
+    call(ctx, "VISA", "OPENALL", row("VISA", "OPENALL", "10000"))
+    return ctx.driver_state("visa")["instruments"]
+
+
+def test_openall_names_an_instrument_by_its_model(monkeypatch):
+    """"M300" whatever its serial: a table can name the data logger before
+    anyone has read the label on the back."""
+    instruments = _bus(
+        monkeypatch,
+        ["USB0::0x1AB1::0x0E11::DP2A243200206::INSTR",
+         "USB0::0x1AB1::0x0C80::MM3A000000001::INSTR"],
+        {"MM3A": "RIGOL TECHNOLOGIES,M300,MM3A000000001,01.01.00.00"})
+    assert instruments["M300"] is instruments["MM3A000000001"]
+    assert instruments["DP832"] is instruments["DP2A243200206"]
+
+
+def test_two_of_a_model_get_neither_the_name(monkeypatch):
+    """Picking one would measure through whichever enumerated first."""
+    instruments = _bus(
+        monkeypatch,
+        ["USB0::0x1AB1::0x0E11::DP2A1::INSTR",
+         "USB0::0x1AB1::0x0E11::DP2A2::INSTR"], {})
+    assert "DP832" not in instruments
+    assert "DP2A1" in instruments and "DP2A2" in instruments
+
+
+# --- the M300: one reading per channel in the scan list ------------------
+
+def test_simulated_m300_answers_one_reading_per_channel():
+    daq = SimVisaInstrument("SIM::M300::INSTR")
+    one = daq.query("MEAS:VOLT:DC? AUTO,DEF,(@101)")
+    assert "," not in one and one.startswith("+") and "E+00" in one
+    assert 3.2 < float(one) < 3.4
+    assert len(daq.query("MEAS:VOLT:DC? (@101:132)").split(",")) == 32
+    assert len(daq.query("MEAS:VOLT:DC? (@101:103,301)").split(",")) == 4
+
+
+def test_measure_stores_an_m300_channel_as_a_number():
+    """How 1168ESG reads each of its 32 test points."""
+    ctx = flow_ctx()
+    call(ctx, "VISA", "MEASURE",
+         row("VISA", "MEASURE", "M300", "MEAS:VOLT:DC? AUTO,DEF,(@132)", "",
+             "0,0,0"))
+    assert 3.2 < float(ctx.get_data("0,0,0")) < 3.4
+
+
 def test_result_triplet_is_derived_from_a_single_index():
     """v1's getTripleIndex: one index implies three, by incrementing column.
 

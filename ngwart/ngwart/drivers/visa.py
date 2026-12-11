@@ -51,7 +51,11 @@ def _get(ctx, ident: str):
                 doc="ALL to also open ASRL (COM port) resources")],
       config_only=True)
 def openall(ctx, row):
-    """Enumerate the VISA bus and open everything on it."""
+    """Enumerate the VISA bus and open everything on it.
+
+    Each instrument answers to its resource string, its serial, and -- when it
+    is the only one of its model on the bus -- its model.
+    """
     timeout = 10000
     if row.has(2):
         try:
@@ -81,6 +85,7 @@ def openall(ctx, row):
                     f"(pass ALL in column 3 to include them)")
 
     instruments = _instruments(ctx)
+    models: dict[str, list[str]] = {}
     for resource in resources:
         try:
             inst = make_visa(ctx.simulate, resource, timeout)
@@ -97,8 +102,28 @@ def openall(ctx, row):
         for part in resource.split("::"):
             if part and part not in ("INSTR", "USB0") and not part.startswith("0x"):
                 instruments.setdefault(part, inst)
+        model = _model(ident)
+        if model:
+            models.setdefault(model, []).append(resource)
+
+    # And by model, where the bus holds exactly one of it: "M300" is the data
+    # logger whatever its serial, so a table can name it before anyone has
+    # read the label on the back. Two of a model and neither gets the name --
+    # picking one would measure through whichever happened to enumerate first.
+    for model, owners in models.items():
+        if len(owners) == 1:
+            instruments.setdefault(model, instruments[owners[0]])
+        else:
+            ctx.log(f"VISA: {len(owners)} instruments report model {model}; "
+                    f"address them by serial", "warn")
     if not instruments:
         ctx.log("VISA: no instruments found", "warn")
+
+
+def _model(ident: str) -> str:
+    """The model field of an *IDN? reply: 'RIGOL TECHNOLOGIES,M300,...' -> 'M300'."""
+    parts = [x.strip() for x in str(ident or "").split(",")]
+    return parts[1] if len(parts) >= 2 else ""
 
 
 @verb(MODULE, "WRITE", params=[p(2, "id"), p(3, "command")])
